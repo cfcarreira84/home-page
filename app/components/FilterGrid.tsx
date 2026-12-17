@@ -143,6 +143,7 @@ function ArsenalDesktopCard({
 
     return (
         <motion.div
+            data-testid={isCenter ? "filter-desktop-card-active" : undefined}
             initial={{ opacity: 0, scale: 0.88 }}
             animate={{
                 x,

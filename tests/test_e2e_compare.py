@@ -91,10 +91,11 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
         page.wait_for_timeout(400)
         warm_count = page.locator("#arquitetura video").count()
         assert 1 <= warm_count <= 5, f"Esperado pré-aquecimento apenas dos 3-5 cards do arco, encontrado {warm_count}"
-        center_card = page.locator("#arquitetura div.cursor-pointer").first
-        if center_card.count() > 0:
-            center_card.hover()
-            page.wait_for_timeout(400)
+        center_card = page.locator("[data-testid='filter-desktop-card-active']")
+        assert center_card.count() == 1, f"Esperado 1 card central ativo no arco, encontrado {center_card.count()}"
+        center_card.scroll_into_view_if_needed()
+        center_card.hover()
+        page.wait_for_timeout(400)
 
         # Testar troca de idioma para EN e ZH + fluxo completo do AgentTerminal (mock)
         page.route("**/functions/v1/ai-profiler", lambda route: route.fulfill(
