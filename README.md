@@ -13,7 +13,7 @@ Portfólio interativo de engenharia de receita, inteligência artificial aplicad
   - Abertura imediata do Hero com `<link rel="preload">` no `poster` WebP do Slide 1 e controle de decodificação de vídeo na troca de slides.
   - Barra de navegação (`Navbar.tsx`) com `IntersectionObserver` zero-reflow no scroll e links `next/link` preservando `?lang=`.
   - Formas flutuantes (`FloatingShape.tsx`) com CSS `animation-composition: add` em proporções irracionais (`1x / 1.45x / 1.83x`), pausa automática fora da viewport (`useInView`) e suporte global a `<MotionConfig reducedMotion="user">`.
-  - `FilterGrid.tsx`: entrada orgânica nos botões de filtro e **carregamento sob demanda dos 19 vídeos** apenas no hover/foco do card ativo no desktop (zero `<video autoPlay>` ocultos ao abrir a página), além de navegação por setas mobile no scroll snap.
+  - `FilterGrid.tsx`: entrada orgânica e pílula ativa deslizante (`layoutId="activeFilterPill"`) nos botões de filtro e **pré-aquecimento sob demanda apenas da janela visível no arco (3–5 cards)** com crossfade após `onPlaying` (zero `<video autoPlay>` ocultos em massa ao abrir a página), além de navegação por setas mobile no scroll snap.
 - **Eficiência Client-Side & Criativos:**
   - `AgentTerminal.tsx` carrega `pdfjs-dist`, `tesseract.js` e `html2pdf.js` estritamente sob demanda quando o visitante anexa um PDF/imagem ou exporta o dossiê A4.
   - Imagens otimizadas (`<= 1920px`), `sizes` precisos em todos os `<Image fill>`, `formats: ['image/avif', 'image/webp']`, cache HTTP de 30 dias em `next.config.ts` e `poster` WebP + fallback H.264 MP4 (`+faststart`) para os vídeos do Hero e `/lean-ops`.

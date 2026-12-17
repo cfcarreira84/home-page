@@ -147,10 +147,12 @@ def check_code_patterns() -> list[str]:
     if "ai-profiler" not in terminal or "AbortController" not in terminal:
         errors.append("AgentTerminal.tsx deve chamar ai-profiler com AbortController")
 
-    # FilterGrid não deve renderizar 19 <video autoPlay> incondicionalmente
+    # FilterGrid não deve renderizar 19 <video autoPlay> incondicionalmente e deve usar arco + onPlaying
     fgrid = (APP / "components" / "FilterGrid.tsx").read_text(encoding="utf-8")
-    if "isHovered &&" not in fgrid:
-        errors.append("FilterGrid.tsx deve montar <video> sob demanda apenas quando isHovered")
+    if "shouldMountVideo" not in fgrid or "onPlaying" not in fgrid or "activeFilterPill" not in fgrid:
+        errors.append("FilterGrid.tsx deve usar shouldMountVideo (arco + hover), onPlaying e layoutId activeFilterPill")
+    if "autoPlay" in fgrid.split("export default function FilterGrid")[0]:
+        errors.append("FilterGrid.tsx não deve usar autoPlay nos 19 vídeos do arsenal")
     if "mix-blend-difference" in fgrid:
         errors.append("FilterGrid.tsx ainda usa mix-blend-difference no titulo")
 

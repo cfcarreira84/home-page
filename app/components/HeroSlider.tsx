@@ -281,8 +281,29 @@ export default function HeroSlider() {
         };
     }, []);
 
+    const nextIndex = (currentIndex + 1) % slides.length;
+    const nextSlideData = slides[nextIndex];
+
     return (
         <section ref={sectionRef} id="experimentos" className="relative w-full h-screen bg-[#0b0b0b] overflow-hidden flex flex-col justify-end pb-12">
+
+            {/* Preloader proativo do próximo slide (zero latência na transição sem decodificar vários vídeos juntos) */}
+            {isInView && nextSlideData && (
+                <video
+                    key={`preload-${nextSlideData.id}`}
+                    aria-hidden="true"
+                    poster={nextSlideData.poster}
+                    muted
+                    playsInline
+                    preload="auto"
+                    className="absolute w-0 h-0 opacity-0 pointer-events-none"
+                >
+                    <source src={nextSlideData.video} type="video/webm" media="(min-width: 601px), (min-aspect-ratio: 5/9)" />
+                    <source src={nextSlideData.videoMobile} type="video/webm" />
+                    <source src={nextSlideData.videoMp4} type="video/mp4" media="(min-width: 601px), (min-aspect-ratio: 5/9)" />
+                    <source src={nextSlideData.videoMobileMp4} type="video/mp4" />
+                </video>
+            )}
 
             <AnimatePresence
                 initial={false}

@@ -84,15 +84,17 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
         page.goto(base_url, wait_until="networkidle", timeout=60000)
         assert page.locator("#splash-screen-root").count() == 0, "SplashScreen bloqueante ainda presente"
         assert page.locator("h1").count() == 1, f"Esperado 1 H1, encontrado {page.locator('h1').count()}"
-        assert page.locator("#arquitetura video").count() == 0, "FilterGrid montou <video> antes do hover"
+        assert page.locator("#arquitetura video").count() == 0, "FilterGrid montou <video> no topo antes de entrar na viewport"
 
-        # Hover no card ativo do FilterGrid deve montar vídeo sob demanda
+        # Ao entrar na viewport, pré-aquece apenas os cards visíveis no arco (<= 5) e faz fade no hover
         page.locator("#arquitetura").scroll_into_view_if_needed()
         page.wait_for_timeout(400)
+        warm_count = page.locator("#arquitetura video").count()
+        assert 1 <= warm_count <= 5, f"Esperado pré-aquecimento apenas dos 3-5 cards do arco, encontrado {warm_count}"
         center_card = page.locator("#arquitetura div.cursor-pointer").first
         if center_card.count() > 0:
             center_card.hover()
-            page.wait_for_timeout(300)
+            page.wait_for_timeout(400)
 
         # Testar troca de idioma para EN e ZH + fluxo completo do AgentTerminal (mock)
         page.route("**/functions/v1/ai-profiler", lambda route: route.fulfill(

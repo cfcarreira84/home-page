@@ -17,7 +17,8 @@ Todas as mudanças relevantes deste projeto seguem o padrão [Keep a Changelog](
   - Removida `SplashScreen` bloqueante para abertura imediata com preload do `poster` WebP do Slide 1.
   - Substituída animação SVG `scale(150)` de `4.5s` no `HeroSlider` por escala proporcional à diagonal da viewport (`~0.95s`), pausa de vídeos fora de foco e barras de progresso GPU (`scaleX`).
   - Substituído `window.scroll` + `getBoundingClientRect()` em `Navbar.tsx` por `IntersectionObserver` zero-reflow e links `next/link` preservando `?lang=`.
-  - Removidos 19 `<video autoPlay>` ocultos simultâneos do `FilterGrid` (vídeos agora montam sob demanda apenas no hover/foco desktop) e adicionada entrada orgânica GPU-only nos botões de filtro.
+  - Removidos 19 `<video autoPlay>` ocultos simultâneos do `FilterGrid` (pré-aquecimento sob demanda apenas para a janela de 3–5 cards visíveis no arco ao entrar na viewport + crossfade sem flash após `onPlaying`); adicionada pílula deslizante (`layoutId="activeFilterPill"`) e entrada orgânica com spring nos botões de filtro e cards do arco.
+  - Corrigida a inversão de vídeos entre os pares de cards `#6 ↔ #7` (`Java Listas` / `Java OOP`) e `#16 ↔ #17` (`Técnicas de Negociação` / `Comunicação Assertiva`) em `FilterGrid.tsx`, além de preloader proativo do próximo slide no `HeroSlider.tsx`.
   - Removidas animações `filter: blur(...)` e `layout` redundante; reduzidas imagens gigantes (`12000×8000` → `1920×1280`).
   - Carregamento dinâmico sob demanda de `pdfjs-dist` e `tesseract.js` apenas no anexo de arquivo.
   - Corrigidas setas mobile do `FilterGrid`, legibilidade dos cards em `AboutSection` no mobile/touch, responsividade das shapes e remoção de `<h1>` duplicado no `Footer`, edição dos chips e botão "Nova análise" no `AgentTerminal` e paridade 100% `pt`/`en`/`zh` (incluindo Template Fantasma A4 do PDF e legenda de teclado do `ExecutiveDeck`).

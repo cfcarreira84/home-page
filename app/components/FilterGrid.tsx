@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef, useEffect, useSyncExternalStore } from 'react';
+import { motion, AnimatePresence, LayoutGroup, useInView } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import FloatingShape from './FloatingShape';
@@ -14,8 +14,9 @@ const mediaMap: Record<number, { category: string; image: string; video: string 
     3: { category: "AI & AUTO", image: "/images/ai-fluency-framework-foundations-anthropic.jpg", video: "/footages/ai-fluency-framework-foundations-anthropic.webm" },
     4: { category: "DATA & BI", image: "/images/java-consumo-de-apis-e-criacao-de-arquivos-alura.jpg", video: "/footages/java-consumo-de-apis-e-criacao-de-arquivos-alura.webm" },
     5: { category: "DATA & BI", image: "/images/aplicacoes-em-java-alura.jpg", video: "/footages/aplicacoes-em-java-alura.webm" },
-    6: { category: "DATA & BI", image: "/images/java-listas-e-colecoes-de-dados-alura.jpg", video: "/footages/java-listas-e-colecoes-de-dados-alura.webm" },
-    7: { category: "DATA & BI", image: "/images/java-aplicando-a-orientacao-a-objetos-alura.jpg", video: "/footages/java-aplicando-a-orientacao-a-objetos-alura.webm" },
+    // Corrigido: vídeos #6 e #7 estavam invertidos na origem
+    6: { category: "DATA & BI", image: "/images/java-listas-e-colecoes-de-dados-alura.jpg", video: "/footages/java-aplicando-a-orientacao-a-objetos-alura.webm" },
+    7: { category: "DATA & BI", image: "/images/java-aplicando-a-orientacao-a-objetos-alura.jpg", video: "/footages/java-listas-e-colecoes-de-dados-alura.webm" },
     8: { category: "MÍDIA & CRM", image: "/images/aplicacao-e-gerenciamento-de-tags-via-google-tag-manager-alura.jpg", video: "/footages/aplicacao-e-gerenciamento-de-tags-via-google-tag-manager-alura.webm" },
     9: { category: "MÍDIA & CRM", image: "/images/midia-digital-planejamento-gestao-e-resultados-senac-sp.jpg", video: "/footages/midia-digital-planejamento-gestao-e-resultados-senac-sp.webm" },
     10: { category: "MÍDIA & CRM", image: "/images/dinamize-mail-dinamize.jpg", video: "/footages/dinamize-mail-dinamize.webm" },
@@ -24,8 +25,9 @@ const mediaMap: Record<number, { category: string; image: string; video: string 
     13: { category: "MÍDIA & CRM", image: "/images/visual-merchandising-aplicado-ao-varejo-senac-sp.jpg", video: "/footages/visual-merchandising-aplicado-ao-varejo-senac-sp.webm" },
     14: { category: "MANAGEMENT", image: "/images/microsoft-project-2010-gestao-avancada-senac-sp.jpg", video: "/footages/microsoft-project-2010-gestao-avancada-senac-sp.webm" },
     15: { category: "MANAGEMENT", image: "/images/plano-de-negocios-para-empreendedores-inovadores-senac-sp.jpg", video: "/footages/plano-de-negocios-para-empreendedores-inovadores-senac-sp.webm" },
-    16: { category: "MANAGEMENT", image: "/images/tecnicas-de-negociacao-senac-sp.jpg", video: "/footages/tecnicas-de-negociacao-senac-sp.webm" },
-    17: { category: "MANAGEMENT", image: "/images/comunicacao-assertiva-senac-sp.jpg", video: "/footages/comunicacao-assertiva-senac-sp.webm" },
+    // Corrigido: vídeos #16 e #17 estavam invertidos na origem
+    16: { category: "MANAGEMENT", image: "/images/tecnicas-de-negociacao-senac-sp.jpg", video: "/footages/comunicacao-assertiva-senac-sp.webm" },
+    17: { category: "MANAGEMENT", image: "/images/comunicacao-assertiva-senac-sp.jpg", video: "/footages/tecnicas-de-negociacao-senac-sp.webm" },
     18: { category: "MANAGEMENT", image: "/images/comunicacao-social-direcionada-ao-publico-senac-sp.jpg", video: "/footages/comunicacao-social-direcionada-ao-publico-senac-sp.webm" },
     19: { category: "MANAGEMENT", image: "/images/nocoes-de-administracao-pequena-e-media-empresa-senac-sp.jpg", video: "/footages/nocoes-de-administracao-pequena-e-media-empresa-senac-sp.webm" }
 };
@@ -67,55 +69,98 @@ const filterContainerVariants = {
 };
 
 const filterButtonVariants = {
-    hidden: { opacity: 0, y: 12, scale: 0.94 },
+    hidden: { opacity: 0, y: 16, scale: 0.92 },
     visible: {
         opacity: 1,
         y: 0,
         scale: 1,
-        transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const },
+        transition: { type: "spring" as const, stiffness: 320, damping: 24, mass: 0.8 },
     },
 };
 
 function ArsenalDesktopCard({
     item,
     offset,
+    isGridWarm,
+    isDesktopViewport,
     onSelect,
     onSwipeNext,
     onSwipePrev,
 }: {
     item: ArsenalCardItem;
     offset: number;
+    isGridWarm: boolean;
+    isDesktopViewport: boolean;
     onSelect: () => void;
     onSwipeNext: () => void;
     onSwipePrev: () => void;
 }) {
     const [isHovered, setIsHovered] = useState(false);
+    const [isVideoReady, setIsVideoReady] = useState(false);
+    const isHoveredRef = useRef(false);
+    const videoRef = useRef<HTMLVideoElement>(null);
+
     const isCenter = offset === 0;
-    const isNear = Math.abs(offset) <= 2;
+    const isVisibleInArc = Math.abs(offset) <= 2;
+    const shouldMountVideo = isDesktopViewport && isVisibleInArc && (isGridWarm || isHovered);
+
     const x = offset * 380;
     const y = Math.abs(offset) * 40;
     const rotateZ = offset * 4;
 
+    const handleActivate = () => {
+        isHoveredRef.current = true;
+        setIsHovered(true);
+        const video = videoRef.current;
+        if (video) {
+            if (video.readyState >= 2 && !video.paused) {
+                setIsVideoReady(true);
+            }
+            video.play().catch(() => {});
+        }
+    };
+
+    const handleDeactivate = () => {
+        isHoveredRef.current = false;
+        setIsHovered(false);
+        setIsVideoReady(false);
+        if (videoRef.current) {
+            videoRef.current.pause();
+        }
+    };
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video) return;
+        if (isHovered && isVisibleInArc) {
+            video.play().catch(() => {});
+        } else {
+            video.pause();
+        }
+    }, [isHovered, isVisibleInArc]);
+
+    const showVideo = isHovered && isVideoReady && isVisibleInArc;
+
     return (
         <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
+            initial={{ opacity: 0, scale: 0.88 }}
             animate={{
                 x,
                 y,
                 rotateZ,
                 scale: isCenter ? 1 : 0.85,
-                opacity: isNear ? 1 : 0,
+                opacity: isVisibleInArc ? 1 : 0,
                 zIndex: 50 - Math.abs(offset),
             }}
-            exit={{ opacity: 0, scale: 0.85 }}
-            transition={{ type: "spring", stiffness: 210, damping: 26 }}
+            exit={{ opacity: 0, scale: 0.88 }}
+            transition={{ type: "spring", stiffness: 155, damping: 22, mass: 0.95 }}
             className="absolute w-[340px] h-[480px] bg-white rounded-[24px] shadow-[0_12px_40px_rgba(0,0,0,0.06)] p-4 flex flex-col group overflow-hidden cursor-pointer border border-[#E6E1D6]"
-            style={{ pointerEvents: isNear ? 'auto' : 'none' }}
+            style={{ pointerEvents: isVisibleInArc ? 'auto' : 'none' }}
             onClick={onSelect}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onFocus={() => setIsHovered(true)}
-            onBlur={() => setIsHovered(false)}
+            onMouseEnter={handleActivate}
+            onMouseLeave={handleDeactivate}
+            onFocus={handleActivate}
+            onBlur={handleDeactivate}
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
             onDragEnd={(_, { offset: dragOffset }) => {
@@ -129,16 +174,25 @@ function ArsenalDesktopCard({
                     alt={item.title}
                     fill
                     sizes="340px"
-                    className={`object-cover transition-opacity duration-300 ${isHovered ? 'opacity-0' : 'opacity-100'}`}
+                    className={`object-cover transition-opacity duration-300 ${showVideo ? 'opacity-0' : 'opacity-100'}`}
                 />
-                {isHovered && isNear && item.video && (
+                {shouldMountVideo && item.video && (
                     <video
+                        ref={videoRef}
                         src={item.video}
-                        autoPlay
                         loop
                         muted
                         playsInline
-                        className="absolute inset-0 w-full h-full object-cover"
+                        preload="auto"
+                        onPlaying={() => {
+                            if (isHoveredRef.current) setIsVideoReady(true);
+                        }}
+                        onCanPlay={() => {
+                            if (isHoveredRef.current && videoRef.current && videoRef.current.readyState >= 2) {
+                                videoRef.current.play().catch(() => {});
+                            }
+                        }}
+                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${showVideo ? 'opacity-100' : 'opacity-0'}`}
                     />
                 )}
             </div>
@@ -157,10 +211,27 @@ function ArsenalDesktopCard({
     );
 }
 
+function useIsDesktopViewport(): boolean {
+    return useSyncExternalStore(
+        (onStoreChange) => {
+            const mql = window.matchMedia('(min-width: 768px)');
+            mql.addEventListener('change', onStoreChange);
+            return () => mql.removeEventListener('change', onStoreChange);
+        },
+        () => window.matchMedia('(min-width: 768px)').matches,
+        () => false
+    );
+}
+
 export default function FilterGrid({ activeFilter, setActiveFilter, theme }: FilterGridProps) {
     const { lang } = useLanguage();
     const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+    const isDesktopViewport = useIsDesktopViewport();
+    const sectionRef = useRef<HTMLElement>(null);
     const mobileCarouselRef = useRef<HTMLDivElement>(null);
+
+    // Pré-aquece apenas quando a seção se aproxima (300px antes da viewport)
+    const isGridWarm = useInView(sectionRef, { margin: '300px 0px', once: true });
 
     const getCategoryLabel = (cat: string) => {
         if (cat === "ALL") return lang === 'pt' ? "TODAS" : lang === 'en' ? "ALL" : "全部";
@@ -201,12 +272,12 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
     const scrollMobileCards = (direction: -1 | 1) => {
         const container = mobileCarouselRef.current;
         if (!container) return;
-        const step = 296; // card w-[280px] + gap-[16px]
+        const step = 296;
         container.scrollBy({ left: direction * step, behavior: 'smooth' });
     };
 
     return (
-        <section id="arquitetura" className="relative w-full flex flex-col pt-[120px] px-[6vw] pb-[60px] max-md:pt-[80px] max-md:px-0 max-md:pb-[60px] light-section overflow-hidden">
+        <section ref={sectionRef} id="arquitetura" className="relative w-full flex flex-col pt-[120px] px-[6vw] pb-[60px] max-md:pt-[80px] max-md:px-0 max-md:pb-[60px] light-section overflow-hidden">
 
             {/* Formas Flutuantes Compositor-Only (Pausam fora da viewport) */}
             <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
@@ -241,41 +312,52 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
                 </h2>
             </div>
 
-            {/* Filters - Order 4 on Mobile (Entrada orgânica com stagger + micro-interação GPU-only) */}
-            <motion.div
-                variants={filterContainerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                className="relative z-30 w-full flex flex-wrap justify-center gap-[12px] mb-[64px] max-md:flex-nowrap max-md:overflow-x-auto max-md:mb-0 max-md:px-[6vw] max-md:scrollbar-hide max-md:order-4 max-md:pb-4 max-md:justify-start"
-                style={{ WebkitOverflowScrolling: 'touch' }}
-            >
-                {categories.map((category) => {
-                    const isSelected = activeFilter === category;
-                    const isHovered = hoveredCategory === category;
-                    return (
-                        <motion.button
-                            key={category}
-                            type="button"
-                            variants={filterButtonVariants}
-                            whileHover={{ scale: 1.035, y: -1 }}
-                            whileTap={{ scale: 0.965 }}
-                            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                            onMouseEnter={() => setHoveredCategory(category)}
-                            onMouseLeave={() => setHoveredCategory(null)}
-                            onClick={() => handleSelectCategory(category)}
-                            aria-pressed={isSelected}
-                            style={{
-                                backgroundColor: isSelected || isHovered ? theme.btnActive : theme.btnBg,
-                                color: isSelected || isHovered ? '#ffffff' : theme.btnActive,
-                            }}
-                            className="shrink-0 rounded-[100px] font-sans text-[16px] max-md:text-[13px] max-md:px-[20px] max-md:py-[10px] font-medium uppercase transition-colors duration-200 px-[28px] py-[12px] cursor-pointer"
-                        >
-                            {getCategoryLabel(category)}
-                        </motion.button>
-                    );
-                })}
-            </motion.div>
+            {/* Filters - Order 4 on Mobile (Pílula ativa deslizante + stagger orgânico GPU-only) */}
+            <LayoutGroup id="filter-category-tabs">
+                <motion.div
+                    variants={filterContainerVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.4 }}
+                    className="relative z-30 w-full flex flex-wrap justify-center gap-[12px] mb-[64px] max-md:flex-nowrap max-md:overflow-x-auto max-md:mb-0 max-md:px-[6vw] max-md:scrollbar-hide max-md:order-4 max-md:pb-4 max-md:justify-start"
+                    style={{ WebkitOverflowScrolling: 'touch' }}
+                >
+                    {categories.map((category) => {
+                        const isSelected = activeFilter === category;
+                        const isHovered = hoveredCategory === category;
+                        return (
+                            <motion.button
+                                key={category}
+                                type="button"
+                                variants={filterButtonVariants}
+                                whileHover={{ y: -2, scale: 1.03 }}
+                                whileTap={{ scale: 0.97 }}
+                                transition={{ type: "spring", stiffness: 420, damping: 24 }}
+                                onMouseEnter={() => setHoveredCategory(category)}
+                                onMouseLeave={() => setHoveredCategory(null)}
+                                onClick={() => handleSelectCategory(category)}
+                                aria-pressed={isSelected}
+                                style={{
+                                    backgroundColor: !isSelected && isHovered ? theme.btnActive : theme.btnBg,
+                                    color: isSelected || isHovered ? '#ffffff' : theme.btnActive,
+                                }}
+                                className="relative overflow-hidden shrink-0 rounded-[100px] font-sans text-[16px] max-md:text-[13px] max-md:px-[20px] max-md:py-[10px] font-medium uppercase transition-colors duration-200 px-[28px] py-[12px] cursor-pointer"
+                            >
+                                {isSelected && (
+                                    <motion.span
+                                        layoutId="activeFilterPill"
+                                        transition={{ type: "spring", stiffness: 380, damping: 28, mass: 0.8 }}
+                                        style={{ backgroundColor: theme.btnActive }}
+                                        className="absolute inset-0 rounded-[100px] z-0"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                <span className="relative z-10">{getCategoryLabel(category)}</span>
+                            </motion.button>
+                        );
+                    })}
+                </motion.div>
+            </LayoutGroup>
 
             {/* Carousel Container - Order 2 on Mobile */}
             <div
@@ -291,6 +373,8 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
                                 key={`${item.id}-${activeFilter}`}
                                 item={item}
                                 offset={index - currentIndex}
+                                isGridWarm={isGridWarm}
+                                isDesktopViewport={isDesktopViewport}
                                 onSelect={() => setCurrentIndex(index)}
                                 onSwipeNext={nextCard}
                                 onSwipePrev={prevCard}
@@ -344,7 +428,7 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
                 </button>
             </div>
 
-            {/* Setas Mobile - Order 3 (Ligadas ao contêiner de scroll snap) */}
+            {/* Setas Mobile - Order 3 */}
             <div className="hidden max-md:flex max-md:order-3 max-md:w-full max-md:justify-center max-md:gap-[16px] max-md:mb-[32px]">
                 <button
                     type="button"
