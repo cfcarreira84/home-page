@@ -1,17 +1,18 @@
-import { MetadataRoute } from 'next';
+import { MetadataRoute } from "next";
+import { getSiteUrl } from "./context/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://labscarreira.vercel.app',
+      url: getSiteUrl("/"),
       lastModified: new Date(),
-      changeFrequency: 'monthly',
+      changeFrequency: "monthly",
       priority: 1.0,
     },
     {
-      url: 'https://labscarreira.vercel.app/lean-ops',
+      url: getSiteUrl("/lean-ops"),
       lastModified: new Date(),
-      changeFrequency: 'monthly',
+      changeFrequency: "monthly",
       priority: 0.9,
     },
   ];
