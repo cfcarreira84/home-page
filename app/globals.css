@@ -33,7 +33,68 @@
   display: none;
 }
 
-/* Previne flash da tela inicial quando splash já foi exibida na sessão */
-html.splash-already-shown #splash-screen-root {
-  display: none !important;
+/* Compositor-only floating shapes com proporções irracionais (1x / 1.45x / 1.83x) */
+@keyframes labsFloatX {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(18px, 0, 0);
+  }
+  66% {
+    transform: translate3d(-14px, 0, 0);
+  }
+}
+
+@keyframes labsFloatY {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  38% {
+    transform: translate3d(0, -16px, 0);
+  }
+  72% {
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+@keyframes labsFloatRot {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes labsFloatRotReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.labs-floating-shape {
+  animation-name: labsFloatX, labsFloatY, labsFloatRot;
+  animation-duration: var(--float-dur-x, 22s), var(--float-dur-y, 31.9s), var(--float-dur-rot, 40.26s);
+  animation-timing-function: ease-in-out, ease-in-out, linear;
+  animation-iteration-count: infinite, infinite, infinite;
+  animation-composition: add;
+  will-change: transform;
+}
+
+.labs-floating-shape[data-reverse="true"] {
+  animation-name: labsFloatX, labsFloatY, labsFloatRotReverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .labs-floating-shape {
+    animation: none !important;
+    will-change: auto;
+  }
 }

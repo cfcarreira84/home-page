@@ -16,14 +16,13 @@ import {
     Info,
     Sparkles
 } from 'lucide-react';
-import dynamic from 'next/dynamic';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ExecutiveDeck from '../components/ExecutiveDeck';
+import FloatingShape from '../components/FloatingShape';
+import AgentTerminal from '../components/AgentTerminal';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../context/translations';
-
-const AgentTerminal = dynamic(() => import('../components/AgentTerminal'), { ssr: false });
 
 const theme = { 
     bg: "#F5F3ED", 
@@ -60,42 +59,36 @@ export default function LeanOpsPage() {
             {/* ================= CORPO EDITORIAL (Light Section: #F5F3ED) ================= */}
             <div className="light-section w-full bg-[#F5F3ED] text-[#111111] transition-colors duration-500 relative">
                 
-                {/* Elementos Geográficos Dinâmicos e Giratórios em Toda a Página (Estilo Google Labs) */}
-                <motion.div
-                    initial={{ rotate: 0 }}
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
-                    className="absolute top-16 right-[-8vw] w-[540px] h-[540px] pointer-events-none opacity-20 mix-blend-multiply z-0"
-                >
-                    <Image src="/shapes/shape-cyan.svg" alt="Shape Cyan" fill className="object-contain" />
-                </motion.div>
+                {/* Elementos Geométricos Dinâmicos Compositor-Only (Pausam fora da viewport) */}
+                <FloatingShape
+                    src="/shapes/shape-cyan.svg"
+                    baseDuration={24}
+                    className="absolute top-16 right-[-8vw] w-[540px] h-[540px] opacity-20 mix-blend-multiply z-0"
+                    sizes="540px"
+                />
 
-                <motion.div
-                    initial={{ rotate: 0 }}
-                    animate={{ rotate: -360 }}
-                    transition={{ duration: 85, repeat: Infinity, ease: "linear" }}
-                    className="absolute top-[28%] left-[-10vw] w-[600px] h-[600px] pointer-events-none opacity-15 mix-blend-multiply z-0"
-                >
-                    <Image src="/shapes/shape-orange.svg" alt="Shape Orange" fill className="object-contain" />
-                </motion.div>
+                <FloatingShape
+                    src="/shapes/shape-orange.svg"
+                    baseDuration={28}
+                    reverse
+                    className="absolute top-[28%] left-[-10vw] w-[600px] h-[600px] opacity-15 mix-blend-multiply z-0"
+                    sizes="600px"
+                />
 
-                <motion.div
-                    initial={{ rotate: 0 }}
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 95, repeat: Infinity, ease: "linear" }}
-                    className="absolute top-[52%] right-[-12vw] w-[650px] h-[650px] pointer-events-none opacity-15 mix-blend-multiply z-0"
-                >
-                    <Image src="/shapes/shape-emerald.svg" alt="Shape Emerald" fill className="object-contain" />
-                </motion.div>
+                <FloatingShape
+                    src="/shapes/shape-emerald.svg"
+                    baseDuration={31}
+                    className="absolute top-[52%] right-[-12vw] w-[650px] h-[650px] opacity-15 mix-blend-multiply z-0"
+                    sizes="650px"
+                />
 
-                <motion.div
-                    initial={{ rotate: 0 }}
-                    animate={{ rotate: -360 }}
-                    transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
-                    className="absolute top-[76%] left-[-8vw] w-[580px] h-[580px] pointer-events-none opacity-20 mix-blend-multiply z-0"
-                >
-                    <Image src="/shapes/shape-magenta.svg" alt="Shape Magenta" fill className="object-contain" />
-                </motion.div>
+                <FloatingShape
+                    src="/shapes/shape-magenta.svg"
+                    baseDuration={29}
+                    reverse
+                    className="absolute top-[76%] left-[-8vw] w-[580px] h-[580px] opacity-20 mix-blend-multiply z-0"
+                    sizes="580px"
+                />
 
                 {/* ================= 2. DIAGNÓSTICO & A TESE ================= */}
                 <section id="diagnostico" className="max-w-6xl mx-auto px-6 pt-28 pb-20 relative z-10">
