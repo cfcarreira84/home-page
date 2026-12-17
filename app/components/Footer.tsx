@@ -1,50 +1,76 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import Image from 'next/image';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../context/translations';
 
 interface FooterProps {
-    theme?: { bg: string, text: string, shape1: string, shape2: string };
+    theme?: { bg: string; text: string; shape1: string; shape2: string };
 }
 
 export default function Footer({ theme }: FooterProps) {
     const { lang } = useLanguage();
     const t = translations[lang].footer;
-    const floatingShapes = [
-        { id: 1, src: theme?.shape1 || "/shapes/shape-cyan.svg", size: 100, x: "15%" },
-        { id: 2, src: theme?.shape2 || "/shapes/shape-orange.svg", size: 140, x: "35%" },
-        { id: 3, src: theme?.shape1 || "/shapes/shape-emerald.svg", size: 120, x: "55%" },
-        { id: 4, src: theme?.shape2 || "/shapes/shape-magenta.svg", size: 90, x: "75%" },
-        { id: 5, src: theme?.shape1 || "/shapes/shape-cyan.svg", size: 150, x: "90%" },
-    ];
+    const shouldReduceMotion = useReducedMotion();
+
+    const hoverShape = shouldReduceMotion ? undefined : { y: -5, rotate: 2, scale: 1.02 };
+    const hoverShapeAlt = shouldReduceMotion ? undefined : { y: -5, rotate: -2, scale: 1.02 };
 
     return (
-        <footer className="w-full pt-32 pb-8 px-6 flex flex-col items-center relative">
-            
-            {/* Linha de Base e Formas Sólidas Empilhadas (Estilo Google Labs) */}
+        <footer className="w-full pt-32 max-md:pt-24 pb-8 px-6 flex flex-col items-center relative">
+
+            {/* Linha de Base e Formas Sólidas Empilhadas (Responsivas Desktop + Mobile) */}
             <div className="absolute top-0 left-0 w-full h-[1px] bg-black/10">
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1200px] h-[500px] pointer-events-none">
-                    
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1200px] h-[500px] pointer-events-none origin-bottom max-[440px]:scale-[0.31] max-sm:scale-[0.42] sm:scale-[0.52] md:scale-[0.68] lg:scale-[0.84] xl:scale-100">
+
                     {/* 1. Square Left (Light) */}
-                    <motion.div whileHover={{ y: -5, rotate: -2, scale: 1.02 }} transition={{ type: "spring", stiffness: 120, damping: 25 }} className="absolute bottom-0 left-[0px] w-[260px] h-[260px] rounded-[3rem] opacity-60 pointer-events-auto origin-bottom transition-colors" style={{ backgroundColor: theme?.text || '#111827' }} />
-                    
+                    <motion.div
+                        whileHover={hoverShapeAlt}
+                        transition={{ type: "spring", stiffness: 120, damping: 25 }}
+                        className="absolute bottom-0 left-[0px] w-[260px] h-[260px] rounded-[3rem] opacity-60 pointer-events-auto origin-bottom transition-colors"
+                        style={{ backgroundColor: theme?.text || '#111827' }}
+                    />
+
                     {/* 2. Hexagon Top Left (Medium) */}
-                    <motion.div whileHover={{ y: -5, rotate: 2, scale: 1.02 }} transition={{ type: "spring", stiffness: 120, damping: 25 }} className="absolute bottom-[230px] left-[0px] w-[260px] h-[290px] opacity-90 pointer-events-auto origin-bottom transition-colors" style={{ backgroundColor: theme?.text || '#111827', clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }} />
-                    
+                    <motion.div
+                        whileHover={hoverShape}
+                        transition={{ type: "spring", stiffness: 120, damping: 25 }}
+                        className="absolute bottom-[230px] left-[0px] w-[260px] h-[290px] opacity-90 pointer-events-auto origin-bottom transition-colors"
+                        style={{ backgroundColor: theme?.text || '#111827', clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }}
+                    />
+
                     {/* 3. Square Center (Medium) */}
-                    <motion.div whileHover={{ y: -5, rotate: 2, scale: 1.02 }} transition={{ type: "spring", stiffness: 120, damping: 25 }} className="absolute bottom-0 left-[240px] w-[280px] h-[280px] rounded-[3rem] opacity-90 pointer-events-auto origin-bottom transition-colors" style={{ backgroundColor: theme?.text || '#111827' }} />
-                    
+                    <motion.div
+                        whileHover={hoverShape}
+                        transition={{ type: "spring", stiffness: 120, damping: 25 }}
+                        className="absolute bottom-0 left-[240px] w-[280px] h-[280px] rounded-[3rem] opacity-90 pointer-events-auto origin-bottom transition-colors"
+                        style={{ backgroundColor: theme?.text || '#111827' }}
+                    />
+
                     {/* 4. Hexagon Center Right (Light) */}
-                    <motion.div whileHover={{ y: -5, rotate: -2, scale: 1.02 }} transition={{ type: "spring", stiffness: 120, damping: 25 }} className="absolute bottom-[100px] left-[460px] w-[300px] h-[340px] opacity-60 pointer-events-auto origin-bottom transition-colors" style={{ backgroundColor: theme?.text || '#111827', clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }} />
-                    
+                    <motion.div
+                        whileHover={hoverShapeAlt}
+                        transition={{ type: "spring", stiffness: 120, damping: 25 }}
+                        className="absolute bottom-[100px] left-[460px] w-[300px] h-[340px] opacity-60 pointer-events-auto origin-bottom transition-colors"
+                        style={{ backgroundColor: theme?.text || '#111827', clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }}
+                    />
+
                     {/* 5. Circle Right (Light) */}
-                    <motion.div whileHover={{ y: -5, rotate: 2, scale: 1.02 }} transition={{ type: "spring", stiffness: 120, damping: 25 }} className="absolute bottom-0 left-[680px] w-[300px] h-[300px] rounded-full opacity-60 pointer-events-auto origin-bottom transition-colors" style={{ backgroundColor: theme?.text || '#111827' }} />
-                    
+                    <motion.div
+                        whileHover={hoverShape}
+                        transition={{ type: "spring", stiffness: 120, damping: 25 }}
+                        className="absolute bottom-0 left-[680px] w-[300px] h-[300px] rounded-full opacity-60 pointer-events-auto origin-bottom transition-colors"
+                        style={{ backgroundColor: theme?.text || '#111827' }}
+                    />
+
                     {/* 6. Clover Far Right (Medium) */}
-                    <motion.div whileHover={{ y: -5, rotate: -2, scale: 1.02 }} transition={{ type: "spring", stiffness: 120, damping: 25 }} className="absolute bottom-0 left-[920px] w-[280px] h-[280px] opacity-90 pointer-events-auto origin-bottom flex items-center justify-center transition-colors" style={{ color: theme?.text || '#111827' }}>
-                        <svg viewBox="0 0 100 100" fill="currentColor" className="w-full h-full drop-shadow-sm">
+                    <motion.div
+                        whileHover={hoverShapeAlt}
+                        transition={{ type: "spring", stiffness: 120, damping: 25 }}
+                        className="absolute bottom-0 left-[920px] w-[280px] h-[280px] opacity-90 pointer-events-auto origin-bottom flex items-center justify-center transition-colors"
+                        style={{ color: theme?.text || '#111827' }}
+                    >
+                        <svg viewBox="0 0 100 100" fill="currentColor" className="w-full h-full drop-shadow-sm" aria-hidden="true">
                             <circle cx="30" cy="30" r="30" />
                             <circle cx="70" cy="30" r="30" />
                             <circle cx="30" cy="70" r="30" />
@@ -54,14 +80,14 @@ export default function Footer({ theme }: FooterProps) {
                 </div>
             </div>
 
-            {/* Texto Garrafal Brutalista de Fundo */}
-            <div className="w-full max-w-7xl flex justify-center mb-16 select-none pointer-events-none mt-12 overflow-hidden">
-                <h1 
+            {/* Texto Garrafal Brutalista de Fundo (decorativo, não duplica H1) */}
+            <div className="w-full max-w-7xl flex justify-center mb-16 select-none pointer-events-none mt-12 overflow-hidden" aria-hidden="true">
+                <div
                     className="font-display text-[14vw] xl:text-[190px] leading-none whitespace-nowrap tracking-tighter"
                     style={{ color: theme?.text || '#111827' }}
                 >
                     <span className="font-light">CF</span><span className="font-black">CARREIRA</span>
-                </h1>
+                </div>
             </div>
 
             {/* Socket Inferior Institucional */}
@@ -69,7 +95,7 @@ export default function Footer({ theme }: FooterProps) {
 
                 {/* Esquerda */}
                 <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: theme?.text || '#10b981' }} />
+                    <div className="w-2 h-2 rounded-full animate-pulse motion-reduce:animate-none" style={{ backgroundColor: theme?.text || '#10b981' }} />
                     <span>{t.city}</span>
                 </div>
 
@@ -87,7 +113,7 @@ export default function Footer({ theme }: FooterProps) {
             <div className="w-full max-w-7xl mt-16 pt-8 border-t border-black/5 text-center text-[10px] text-black/40 font-sans uppercase tracking-widest leading-relaxed">
                 {t.credits}
             </div>
-            
+
         </footer>
     );
 }

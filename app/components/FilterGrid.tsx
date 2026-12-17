@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
+import FloatingShape from './FloatingShape';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../context/translations';
 
@@ -39,15 +40,127 @@ export const categoryTheme: Record<string, { bg: string, text: string, btnBg: st
     "MANAGEMENT": { bg: "#FFF7ED", text: "#f97316", btnBg: "#fed7aa", btnActive: "#ea580c", shape1: "/shapes/shape-orange.svg", shape2: "/shapes/shape-orange.svg" }
 };
 
+interface ArsenalCardItem {
+    id: number;
+    title: string;
+    text: string;
+    tag: string;
+    category: string;
+    image: string;
+    video: string;
+}
+
 interface FilterGridProps {
     activeFilter: string;
     setActiveFilter: (filter: string) => void;
     theme: { bg: string, text: string, btnBg: string, btnActive: string, shape1: string, shape2: string };
 }
 
+const filterContainerVariants = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.055,
+            delayChildren: 0.05,
+        },
+    },
+};
+
+const filterButtonVariants = {
+    hidden: { opacity: 0, y: 12, scale: 0.94 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const },
+    },
+};
+
+function ArsenalDesktopCard({
+    item,
+    offset,
+    onSelect,
+    onSwipeNext,
+    onSwipePrev,
+}: {
+    item: ArsenalCardItem;
+    offset: number;
+    onSelect: () => void;
+    onSwipeNext: () => void;
+    onSwipePrev: () => void;
+}) {
+    const [isHovered, setIsHovered] = useState(false);
+    const isCenter = offset === 0;
+    const isNear = Math.abs(offset) <= 2;
+    const x = offset * 380;
+    const y = Math.abs(offset) * 40;
+    const rotateZ = offset * 4;
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{
+                x,
+                y,
+                rotateZ,
+                scale: isCenter ? 1 : 0.85,
+                opacity: isNear ? 1 : 0,
+                zIndex: 50 - Math.abs(offset),
+            }}
+            exit={{ opacity: 0, scale: 0.85 }}
+            transition={{ type: "spring", stiffness: 210, damping: 26 }}
+            className="absolute w-[340px] h-[480px] bg-white rounded-[24px] shadow-[0_12px_40px_rgba(0,0,0,0.06)] p-4 flex flex-col group overflow-hidden cursor-pointer border border-[#E6E1D6]"
+            style={{ pointerEvents: isNear ? 'auto' : 'none' }}
+            onClick={onSelect}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            onFocus={() => setIsHovered(true)}
+            onBlur={() => setIsHovered(false)}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            onDragEnd={(_, { offset: dragOffset }) => {
+                if (dragOffset.x < -50) onSwipeNext();
+                else if (dragOffset.x > 50) onSwipePrev();
+            }}
+        >
+            <div className="relative w-full h-[55%] rounded-2xl overflow-hidden bg-gray-100 mb-6">
+                <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="340px"
+                    className={`object-cover transition-opacity duration-300 ${isHovered ? 'opacity-0' : 'opacity-100'}`}
+                />
+                {isHovered && isNear && item.video && (
+                    <video
+                        src={item.video}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover"
+                    />
+                )}
+            </div>
+            <div className="flex flex-col px-2 flex-grow">
+                <h3 className="font-display font-medium text-[20px] text-[#111111] mb-2 leading-tight">
+                    {item.title}
+                </h3>
+                <p className="font-sans text-[11px] font-bold text-[#111111] uppercase tracking-[0.05em] mb-3">
+                    {item.tag}
+                </p>
+                <p className="font-sans text-[14px] text-[#666666] leading-[1.5]">
+                    {item.text}
+                </p>
+            </div>
+        </motion.div>
+    );
+}
+
 export default function FilterGrid({ activeFilter, setActiveFilter, theme }: FilterGridProps) {
     const { lang } = useLanguage();
-    const [currentIndex, setCurrentIndex] = useState(0);
+    const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+    const mobileCarouselRef = useRef<HTMLDivElement>(null);
 
     const getCategoryLabel = (cat: string) => {
         if (cat === "ALL") return lang === 'pt' ? "TODAS" : lang === 'en' ? "ALL" : "全部";
@@ -58,7 +171,7 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
         return cat;
     };
 
-    const localizedArsenal = (translations[lang].filter.arsenal || []).map(item => ({
+    const localizedArsenal: ArsenalCardItem[] = (translations[lang].filter.arsenal || []).map(item => ({
         ...item,
         category: mediaMap[item.id]?.category || "ALL",
         image: mediaMap[item.id]?.image || "",
@@ -69,157 +182,129 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
         activeFilter === "ALL" || item.category === activeFilter
     );
 
-    useEffect(() => {
-        setCurrentIndex(Math.floor(filteredArsenal.length / 2));
-    }, [activeFilter, filteredArsenal.length]);
+    const [currentIndex, setCurrentIndex] = useState(() => Math.floor(filteredArsenal.length / 2));
+
+    const handleSelectCategory = (category: string) => {
+        setActiveFilter(category);
+        const nextCount = localizedArsenal.filter(item =>
+            category === "ALL" || item.category === category
+        ).length;
+        setCurrentIndex(Math.floor(nextCount / 2));
+        if (mobileCarouselRef.current) {
+            mobileCarouselRef.current.scrollTo({ left: 0, behavior: 'auto' });
+        }
+    };
 
     const nextCard = () => setCurrentIndex((prev) => Math.min(prev + 1, filteredArsenal.length - 1));
     const prevCard = () => setCurrentIndex((prev) => Math.max(prev - 1, 0));
 
+    const scrollMobileCards = (direction: -1 | 1) => {
+        const container = mobileCarouselRef.current;
+        if (!container) return;
+        const step = 296; // card w-[280px] + gap-[16px]
+        container.scrollBy({ left: direction * step, behavior: 'smooth' });
+    };
+
     return (
-        <section id="arquitetura" className="relative w-full flex flex-col pt-[120px] px-[6vw] pb-[60px] max-md:pt-[80px] max-md:px-0 max-md:pb-[60px] light-section overflow-hidden transition-colors duration-500" style={{ backgroundColor: theme.bg }}>
-            
-            {/* Formas Flutuantes no Fundo orbitando nas extremidades */}
+        <section id="arquitetura" className="relative w-full flex flex-col pt-[120px] px-[6vw] pb-[60px] max-md:pt-[80px] max-md:px-0 max-md:pb-[60px] light-section overflow-hidden">
+
+            {/* Formas Flutuantes Compositor-Only (Pausam fora da viewport) */}
             <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
-                <motion.div
-                    initial={{ rotate: 0 }}
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                <FloatingShape
+                    src={theme.shape1}
+                    baseDuration={24}
                     className="absolute w-[800px] h-[800px] opacity-30 mix-blend-multiply max-md:w-[500px] max-md:h-[500px]"
-                    style={{ left: "-10%", top: "-10%", transformOrigin: "center" }}
-                >
-                    <Image src={theme.shape1} alt="Shape 1" fill className="object-contain" />
-                </motion.div>
-                
-                <motion.div
-                    initial={{ rotate: 0 }}
-                    animate={{ rotate: -360 }}
-                    transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+                    style={{ left: "-10%", top: "-10%" }}
+                    sizes="(max-width: 768px) 500px, 800px"
+                />
+
+                <FloatingShape
+                    src={theme.shape2}
+                    baseDuration={28}
+                    reverse
                     className="absolute w-[560px] h-[560px] opacity-30 mix-blend-multiply max-md:w-[350px] max-md:h-[350px]"
-                    style={{ right: "-5%", bottom: "5%", transformOrigin: "center" }}
-                >
-                    <Image src={theme.shape2} alt="Shape 2" fill className="object-contain" />
-                </motion.div>
+                    style={{ right: "-5%", bottom: "5%" }}
+                    sizes="(max-width: 768px) 350px, 560px"
+                />
             </div>
 
             {/* Title - Order 1 on Mobile */}
-            <div className="relative z-10 w-full mb-12 max-md:mb-[32px] max-md:px-[6vw] max-md:order-1 text-center pointer-events-none mix-blend-difference">
-                <h2 className="font-display font-medium text-[clamp(40px,6vw,90px)] leading-[1.05] tracking-[-0.04em] text-white">
+            <div className="relative z-10 w-full mb-12 max-md:mb-[32px] max-md:px-[6vw] max-md:order-1 text-center pointer-events-none">
+                <h2 className="font-display font-medium text-[clamp(40px,6vw,90px)] leading-[1.05] tracking-[-0.04em] text-[#111111]">
                     {lang === 'pt' ? (
-                        <>Domínio Técnico<br/>& Credenciais</>
+                        <>Domínio Técnico<br />& Credenciais</>
                     ) : lang === 'en' ? (
-                        <>Technical Domain<br/>& Credentials</>
+                        <>Technical Domain<br />& Credentials</>
                     ) : (
-                        <>技术领域<br/>与实战认证</>
+                        <>技术领域<br />与实战认证</>
                     )}
                 </h2>
             </div>
 
-            {/* Filters - Order 4 on Mobile */}
-            <div className="relative z-30 w-full flex flex-wrap justify-center gap-[12px] mb-[64px] max-md:flex-nowrap max-md:overflow-x-auto max-md:mb-0 max-md:px-[6vw] max-md:scrollbar-hide max-md:order-4 max-md:pb-4 max-md:justify-start" style={{ WebkitOverflowScrolling: 'touch' }}>
-                {categories.map((category, idx) => (
-                    <button
-                        key={category}
-                        onMouseEnter={(e) => {
-                            if (activeFilter !== category) {
-                                e.currentTarget.style.backgroundColor = theme.btnActive;
-                                e.currentTarget.style.color = '#ffffff';
-                            }
-                        }}
-                        onMouseLeave={(e) => {
-                            if (activeFilter !== category) {
-                                e.currentTarget.style.backgroundColor = theme.btnBg;
-                                e.currentTarget.style.color = theme.btnActive;
-                            }
-                        }}
-                        onClick={() => setActiveFilter(category)}
-                        style={{
-                            backgroundColor: activeFilter === category ? theme.btnActive : theme.btnBg,
-                            color: activeFilter === category ? '#ffffff' : theme.btnActive
-                        }}
-                        className="shrink-0 rounded-[100px] font-sans text-[16px] max-md:text-[13px] max-md:px-[20px] max-md:py-[10px] font-medium uppercase transition-all duration-200 px-[28px] py-[12px]"
-                    >
-                        {getCategoryLabel(category)}
-                    </button>
-                ))}
-            </div>
+            {/* Filters - Order 4 on Mobile (Entrada orgânica com stagger + micro-interação GPU-only) */}
+            <motion.div
+                variants={filterContainerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                className="relative z-30 w-full flex flex-wrap justify-center gap-[12px] mb-[64px] max-md:flex-nowrap max-md:overflow-x-auto max-md:mb-0 max-md:px-[6vw] max-md:scrollbar-hide max-md:order-4 max-md:pb-4 max-md:justify-start"
+                style={{ WebkitOverflowScrolling: 'touch' }}
+            >
+                {categories.map((category) => {
+                    const isSelected = activeFilter === category;
+                    const isHovered = hoveredCategory === category;
+                    return (
+                        <motion.button
+                            key={category}
+                            type="button"
+                            variants={filterButtonVariants}
+                            whileHover={{ scale: 1.035, y: -1 }}
+                            whileTap={{ scale: 0.965 }}
+                            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                            onMouseEnter={() => setHoveredCategory(category)}
+                            onMouseLeave={() => setHoveredCategory(null)}
+                            onClick={() => handleSelectCategory(category)}
+                            aria-pressed={isSelected}
+                            style={{
+                                backgroundColor: isSelected || isHovered ? theme.btnActive : theme.btnBg,
+                                color: isSelected || isHovered ? '#ffffff' : theme.btnActive,
+                            }}
+                            className="shrink-0 rounded-[100px] font-sans text-[16px] max-md:text-[13px] max-md:px-[20px] max-md:py-[10px] font-medium uppercase transition-colors duration-200 px-[28px] py-[12px] cursor-pointer"
+                        >
+                            {getCategoryLabel(category)}
+                        </motion.button>
+                    );
+                })}
+            </motion.div>
 
             {/* Carousel Container - Order 2 on Mobile */}
-            <div className="relative z-20 w-full flex items-center justify-center perspective-[1000px] max-md:perspective-none max-md:order-2 max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:px-[6vw] max-md:gap-[16px] max-md:justify-start max-md:mb-[24px] max-md:scrollbar-hide">
-                
+            <div
+                ref={mobileCarouselRef}
+                className="relative z-20 w-full flex items-center justify-center perspective-[1000px] max-md:perspective-none max-md:order-2 max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:px-[6vw] max-md:gap-[16px] max-md:justify-start max-md:mb-[24px] max-md:scrollbar-hide"
+            >
+
                 {/* Desktop 3D Wrapper */}
                 <div className="absolute inset-0 flex items-center justify-center max-md:hidden h-[550px]">
-                    <AnimatePresence mode="popLayout">
-                        {filteredArsenal.map((item, index) => {
-                            const offset = index - currentIndex;
-                            const isCenter = offset === 0;
-                            const x = offset * 380;
-                            const y = Math.abs(offset) * 40; 
-                            const rotateZ = offset * 4; 
-                            
-                            return (
-                                <motion.div
-                                    key={`${item.id}-${activeFilter}`}
-                                    layout
-                                    initial={{ opacity: 0, scale: 0.8 }}
-                                    animate={{ 
-                                        x, 
-                                        y, 
-                                        rotateZ,
-                                        scale: isCenter ? 1 : 0.85,
-                                        opacity: Math.abs(offset) > 2 ? 0 : 1,
-                                        zIndex: 50 - Math.abs(offset)
-                                    }}
-                                    transition={{ type: "spring", stiffness: 200, damping: 25 }}
-                                    className="absolute w-[340px] h-[480px] bg-white rounded-[24px] shadow-[0_12px_40px_rgba(0,0,0,0.06)] p-4 flex flex-col group overflow-hidden cursor-pointer border border-[#E6E1D6]"
-                                    onClick={() => setCurrentIndex(index)}
-                                    drag="x"
-                                    dragConstraints={{ left: 0, right: 0 }}
-                                    onDragEnd={(e, { offset, velocity }) => {
-                                        const swipe = offset.x;
-                                        if (swipe < -50) nextCard();
-                                        else if (swipe > 50) prevCard();
-                                    }}
-                                >
-                                    <div className="relative w-full h-[55%] rounded-2xl overflow-hidden bg-gray-100 mb-6">
-                                        <Image 
-                                            src={item.image} 
-                                            alt={item.title} 
-                                            fill 
-                                            className="object-cover transition-opacity duration-500 group-hover:opacity-0" 
-                                        />
-                                        <video 
-                                            src={item.video} 
-                                            autoPlay 
-                                            loop 
-                                            muted 
-                                            playsInline 
-                                            className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                                        />
-                                    </div>
-                                    <div className="flex flex-col px-2 flex-grow">
-                                        <h3 className="font-display font-medium text-[20px] text-[#111111] mb-2 leading-tight">
-                                            {item.title}
-                                        </h3>
-                                        <p className="font-sans text-[11px] font-bold text-[#111111] uppercase tracking-[0.05em] mb-3">
-                                            {item.tag}
-                                        </p>
-                                        <p className="font-sans text-[14px] text-[#666666] leading-[1.5]">
-                                            {item.text}
-                                        </p>
-                                    </div>
-                                </motion.div>
-                            );
-                        })}
+                    <AnimatePresence initial={false}>
+                        {filteredArsenal.map((item, index) => (
+                            <ArsenalDesktopCard
+                                key={`${item.id}-${activeFilter}`}
+                                item={item}
+                                offset={index - currentIndex}
+                                onSelect={() => setCurrentIndex(index)}
+                                onSwipeNext={nextCard}
+                                onSwipePrev={prevCard}
+                            />
+                        ))}
                     </AnimatePresence>
                 </div>
 
                 {/* Mobile Scroll Snap Cards */}
                 <div className="hidden max-md:flex max-md:w-max max-md:gap-[16px]">
-                    {filteredArsenal.map((item, index) => (
+                    {filteredArsenal.map((item) => (
                         <div key={`${item.id}-mobile`} className="shrink-0 w-[280px] min-h-[380px] snap-center bg-white rounded-[24px] p-[16px] flex flex-col border border-[#E6E1D6]">
                             <div className="relative w-full h-[160px] rounded-[16px] overflow-hidden bg-gray-100 mb-[24px]">
-                                <Image src={item.image} alt={item.title} fill className="object-cover" />
+                                <Image src={item.image} alt={item.title} fill sizes="280px" className="object-cover" />
                             </div>
                             <div className="flex flex-col flex-grow">
                                 <h3 className="font-display font-medium text-[18px] text-[#111111] mb-[6px] leading-[1.2]">
@@ -240,27 +325,41 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
             {/* Controles Desktop */}
             <div className="relative z-30 mt-[550px] flex items-center justify-center gap-6 max-md:hidden">
                 <button
+                    type="button"
+                    aria-label="Card anterior"
                     onClick={prevCard}
                     disabled={currentIndex === 0}
-                    className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-black hover:bg-[#E6E1D6] hover:border-black transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-black hover:bg-[#E6E1D6] hover:border-black transition-colors duration-150 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                 >
                     <ChevronLeft size={20} strokeWidth={2} />
                 </button>
                 <button
+                    type="button"
+                    aria-label="Próximo card"
                     onClick={nextCard}
                     disabled={currentIndex === filteredArsenal.length - 1}
-                    className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-black hover:bg-[#E6E1D6] hover:border-black transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-black hover:bg-[#E6E1D6] hover:border-black transition-colors duration-150 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                 >
                     <ChevronRight size={20} strokeWidth={2} />
                 </button>
             </div>
 
-            {/* Setas Mobile - Order 3 */}
+            {/* Setas Mobile - Order 3 (Ligadas ao contêiner de scroll snap) */}
             <div className="hidden max-md:flex max-md:order-3 max-md:w-full max-md:justify-center max-md:gap-[16px] max-md:mb-[32px]">
-                <button className="w-[56px] h-[56px] rounded-full border border-[#E6E1D6] flex items-center justify-center text-[#111111] bg-transparent">
+                <button
+                    type="button"
+                    aria-label="Card anterior"
+                    onClick={() => scrollMobileCards(-1)}
+                    className="w-[56px] h-[56px] rounded-full border border-[#E6E1D6] flex items-center justify-center text-[#111111] bg-transparent active:scale-95 transition-transform duration-150 cursor-pointer"
+                >
                     <ChevronLeft size={20} strokeWidth={2} />
                 </button>
-                <button className="w-[56px] h-[56px] rounded-full border border-[#E6E1D6] flex items-center justify-center text-[#111111] bg-transparent">
+                <button
+                    type="button"
+                    aria-label="Próximo card"
+                    onClick={() => scrollMobileCards(1)}
+                    className="w-[56px] h-[56px] rounded-full border border-[#E6E1D6] flex items-center justify-center text-[#111111] bg-transparent active:scale-95 transition-transform duration-150 cursor-pointer"
+                >
                     <ChevronRight size={20} strokeWidth={2} />
                 </button>
             </div>

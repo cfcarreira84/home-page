@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
+import FloatingShape from './FloatingShape';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../context/translations';
 
@@ -45,7 +45,7 @@ export default function AboutSection({ theme }: AboutSectionProps) {
         if (!isDragging || !sliderRef.current) return;
         e.preventDefault();
         const x = e.pageX - sliderRef.current.offsetLeft;
-        const walk = (x - startX) * 2; // Velocidade do drag
+        const walk = (x - startX) * 2;
         sliderRef.current.scrollLeft = scrollLeftState - walk;
     };
 
@@ -64,30 +64,27 @@ export default function AboutSection({ theme }: AboutSectionProps) {
     return (
         <>
             {/* ================= SECTION 03.a: FUNDAMENTAÇÃO (MANIFESTO) ================= */}
-            <section id="fundamentacao" className="relative w-full py-[120px] px-[4vw] flex flex-col items-center justify-center text-center overflow-hidden light-section transition-colors duration-500 max-md:py-[80px]" style={{ backgroundColor: theme?.bg || '#F5F3ED' }}>
+            <section id="fundamentacao" className="relative w-full py-[120px] px-[4vw] flex flex-col items-center justify-center text-center overflow-hidden light-section max-md:py-[80px]">
 
-                {/* Shapes */}
+                {/* Shapes Compositor-Only */}
                 {theme && (
                     <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0">
-                        <motion.div
-                            initial={{ rotate: 0 }}
-                            animate={{ rotate: 360 }}
-                            transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                        <FloatingShape
+                            src={theme.shape1}
+                            baseDuration={24}
                             className="absolute w-[420px] h-[420px] opacity-40 mix-blend-multiply max-md:w-[300px] max-md:h-[300px]"
-                            style={{ right: "-10%", top: "10%", transformOrigin: "center" }}
-                        >
-                            <Image src={theme.shape1} alt="Shape 1" fill className="object-contain" />
-                        </motion.div>
+                            style={{ right: "-10%", top: "10%" }}
+                            sizes="(max-width: 768px) 300px, 420px"
+                        />
 
-                        <motion.div
-                            initial={{ rotate: 0 }}
-                            animate={{ rotate: -360 }}
-                            transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+                        <FloatingShape
+                            src={theme.shape2}
+                            baseDuration={28}
+                            reverse
                             className="absolute w-[350px] h-[350px] opacity-30 mix-blend-multiply max-md:w-[250px] max-md:h-[250px]"
-                            style={{ left: "-5%", bottom: "20%", transformOrigin: "center" }}
-                        >
-                            <Image src={theme.shape2} alt="Shape 2" fill className="object-contain" />
-                        </motion.div>
+                            style={{ left: "-5%", bottom: "20%" }}
+                            sizes="(max-width: 768px) 250px, 350px"
+                        />
                     </div>
                 )}
 
@@ -125,30 +122,27 @@ export default function AboutSection({ theme }: AboutSectionProps) {
             </section>
 
             {/* ================= SECTION 03.b: DIPLOMAS ACADÊMICOS ================= */}
-            <section id="fundamentacao-base" className="relative w-full pt-[40px] pb-[160px] flex flex-col items-center light-section transition-colors duration-500 max-md:pt-[60px] max-md:pb-[100px] overflow-hidden" style={{ backgroundColor: theme?.bg || '#F5F3ED' }}>
+            <section id="fundamentacao-base" className="relative w-full pt-[40px] pb-[160px] flex flex-col items-center light-section max-md:pt-[60px] max-md:pb-[100px] overflow-hidden">
 
-                {/* Shapes */}
+                {/* Shapes Compositor-Only */}
                 {theme && (
                     <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0">
-                        <motion.div
-                            initial={{ rotate: 0 }}
-                            animate={{ rotate: 360 }}
-                            transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+                        <FloatingShape
+                            src={theme.shape1}
+                            baseDuration={26}
                             className="absolute w-[500px] h-[500px] opacity-30 mix-blend-multiply max-md:w-[300px] max-md:h-[300px]"
-                            style={{ left: "-10%", top: "30%", transformOrigin: "center" }}
-                        >
-                            <Image src={theme.shape1} alt="Shape 1" fill className="object-contain" />
-                        </motion.div>
+                            style={{ left: "-10%", top: "30%" }}
+                            sizes="(max-width: 768px) 300px, 500px"
+                        />
 
-                        <motion.div
-                            initial={{ rotate: 0 }}
-                            animate={{ rotate: -360 }}
-                            transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                        <FloatingShape
+                            src={theme.shape2}
+                            baseDuration={22}
+                            reverse
                             className="absolute w-[450px] h-[450px] opacity-30 mix-blend-multiply max-md:w-[250px] max-md:h-[250px]"
-                            style={{ right: "-5%", bottom: "10%", transformOrigin: "center" }}
-                        >
-                            <Image src={theme.shape2} alt="Shape 2" fill className="object-contain" />
-                        </motion.div>
+                            style={{ right: "-5%", bottom: "10%" }}
+                            sizes="(max-width: 768px) 250px, 450px"
+                        />
                     </div>
                 )}
 
@@ -176,20 +170,21 @@ export default function AboutSection({ theme }: AboutSectionProps) {
                     onMouseMove={onMouseMove}
                     className={`relative z-20 flex gap-[32px] w-full px-[4vw] pb-[48px] overflow-x-auto snap-x snap-mandatory scrollbar-hide max-md:px-[6vw] max-md:gap-[16px] ${isDragging ? 'cursor-grabbing select-none snap-none' : 'cursor-grab'}`}
                 >
-                    {formations.map((item, index) => (
+                    {formations.map((item) => (
                         <div key={item.id} className="shrink-0 w-[480px] h-[640px] max-md:w-[85vw] max-md:h-[500px] snap-center bg-[#131416] rounded-[40px] max-md:rounded-[32px] flex flex-col justify-between relative overflow-hidden cursor-pointer group shadow-2xl border border-white/10">
 
-                            {/* Imagem de Fundo com Hover Zoom */}
+                            {/* Imagem de Fundo com Hover Zoom no Desktop */}
                             <Image
                                 src={item.image}
                                 alt={item.title}
                                 fill
+                                sizes="(max-width: 768px) 85vw, 480px"
                                 draggable={false}
-                                className="object-cover group-hover:scale-110 transition-transform duration-1000 ease-out z-0 pointer-events-none"
+                                className="object-cover md:group-hover:scale-110 transition-transform duration-700 ease-out z-0 pointer-events-none"
                             />
 
-                            {/* Gradiente Overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#131416] via-black/40 to-black/10 group-hover:bg-[#131416]/90 transition-colors duration-[600ms] ease-out z-10" />
+                            {/* Gradiente Overlay (sempre legível no mobile; hover no desktop) */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#131416] via-[#131416]/75 to-black/15 md:via-black/40 md:to-black/10 md:group-hover:bg-[#131416]/90 transition-colors duration-500 ease-out z-10" />
 
                             <div className="relative z-20 w-full h-full flex flex-col justify-between p-[32px] max-md:p-[24px]">
 
@@ -203,14 +198,14 @@ export default function AboutSection({ theme }: AboutSectionProps) {
                                     </span>
                                 </div>
 
-                                {/* Bottom: Title & Desc com Animação Slide */}
-                                <div className="flex flex-col transform translate-y-[100px] max-md:translate-y-[80px] group-hover:translate-y-0 transition-transform duration-[600ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+                                {/* Bottom: Title & Desc (sempre visível em mobile touch; slide hover no desktop) */}
+                                <div className="flex flex-col transform translate-y-0 md:translate-y-[100px] md:group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
                                     <h4 className="font-display font-medium text-[36px] max-md:text-[28px] text-white mb-[16px] max-md:mb-[12px] leading-[1.15] tracking-[-0.02em]">
                                         {item.title}
                                     </h4>
 
-                                    <div className="h-[100px] max-md:h-[80px] flex flex-col opacity-0 group-hover:opacity-100 transition-opacity duration-[600ms] ease-out delay-100">
-                                        <p className="font-sans text-[16px] max-md:text-[14px] text-white/70 font-normal leading-[1.5]">
+                                    <div className="max-md:h-auto md:h-[100px] flex flex-col opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 ease-out md:delay-100">
+                                        <p className="font-sans text-[16px] max-md:text-[14px] text-white/85 md:text-white/70 font-normal leading-[1.5]">
                                             {item.text}
                                         </p>
                                     </div>
@@ -220,12 +215,12 @@ export default function AboutSection({ theme }: AboutSectionProps) {
                     ))}
                 </div>
 
-                {/* Controles Desktop (Opcional, pode remover se preferir apenas scroll) */}
+                {/* Controles Desktop */}
                 <div className="relative z-30 mt-[16px] flex items-center justify-center gap-6 max-md:hidden">
-                    <button onClick={scrollLeft} className="w-[56px] h-[56px] rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:bg-[#111111]/10 transition-all bg-transparent">
+                    <button type="button" aria-label="Formação anterior" onClick={scrollLeft} className="w-[56px] h-[56px] rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:bg-[#111111]/10 transition-colors duration-150 bg-transparent cursor-pointer">
                         <ChevronLeft size={20} strokeWidth={2} />
                     </button>
-                    <button onClick={scrollRight} className="w-[56px] h-[56px] rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:bg-[#111111]/10 transition-all bg-transparent">
+                    <button type="button" aria-label="Próxima formação" onClick={scrollRight} className="w-[56px] h-[56px] rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:bg-[#111111]/10 transition-colors duration-150 bg-transparent cursor-pointer">
                         <ChevronRight size={20} strokeWidth={2} />
                     </button>
                 </div>
