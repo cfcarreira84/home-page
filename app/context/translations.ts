@@ -112,23 +112,44 @@ export const translations = {
             fileReadErrorAlert: "Houve um erro ao ler o arquivo. Tente colar o texto manualmente.",
             pdf: {
                 filename: "Dossie_Executivo_Carlos_Carreira.pdf",
-                roleTitle: "Estrategista de Negócios, GTM & Operações de Tecnologia",
-                locationLine: "Jaguariúna, SP | (11) 9 9478-7501 | cf.carreira@gmail.com | linkedin.com/in/cfcarreira",
-                summaryHeading: "RESUMO PROFISSIONAL",
+                roleTitle: "Estrategista de Negócios, Revenue Engineer & Diretor de Operações de Marketing (MarOps / RevOps)",
+                locationLine: "Jaguariúna, SP | (11) 9 9478-7501 | cf.carreira@gmail.com | cfcarreira.com.br | linkedin.com/in/cfcarreira",
+                summaryHeading: "RESUMO PROFISSIONAL & FIT ESTRATÉGICO",
                 highlightsHeading: "DESTAQUES E CASES ALINHADOS AO DESAFIO",
-                educationHeading: "FORMAÇÃO ACADÊMICA",
-                educationItems: [
-                    { degree: "MBA em Tecnologia para Negócios: Inteligência Artificial, Data Science e Big Data", institution: "PUCRS", completion: "Conclusão: 2021." },
-                    { degree: "MBA em Transformação Digital e Futuro dos Negócios", institution: "PUCRS", completion: "Conclusão: 2021." },
-                    { degree: "Especialização em Gerenciamento de Projetos (Metodologia PMBOK)", institution: "Centro Universitário SENAC São Paulo", completion: "Conclusão: 2009." },
-                    { degree: "Pós-Graduação em Propaganda e Marketing", institution: "Universidade São Judas Tadeu", completion: "Conclusão: 2009." },
-                    { degree: "Graduação em Design de Mídia Digital", institution: "Impacta Tecnologia", completion: "Conclusão: 2006." }
+                conclusionHeading: "CONCLUSÃO / PRÓXIMO PASSO",
+                page2Eyebrow: "CARLOS FELIPE CARREIRA · TRAJETÓRIA EXECUTIVA, FORMAÇÃO & STACK TÉCNICO",
+                experienceHeading: "TRAJETÓRIA EXECUTIVA (20+ ANOS)",
+                experienceItems: [
+                    { company: "Attimo", period: "Out/2024 – Presente", role: "Diretor Comercial e de Comunicação / Sales Intelligence & IA Architect", highlight: "Turnaround high-ticket com IA: 3x faturamento em 30 dias, +33% no ticket médio e AI SDR (< 0,1% custo)." },
+                    { company: "Per4media", period: "Set/2020 – 2024/2025", role: "CEO e Fundador / Senior Operations & Data Strategy Director", highlight: "Exit aos sócios; squad Lean (15 = 50), J&J (-300% CAC / +250% engajamento) e BI (Samsung Ads, Boehringer)." },
+                    { company: "Audaz", period: "Abr/2021 – Set/2023", role: "Diretor de Operações, Chief of Performance & Head of Data/Media", highlight: "Turnaround de BI, programática e fluxos ágeis com NPS recorde (ZF, MAHLE, Avery Dennison, CPFL, Fleury)." },
+                    { company: "Agência SALA", period: "Ago/2020 – Mai/2021", role: "Diretor Executivo", highlight: "Direção executiva, governança operacional e integração entre entrega criativa e performance." },
+                    { company: "FACAMP", period: "Ago/2016 – Out/2021", role: "Professor Convidado de Marketing Digital", highlight: "Docência executiva em Web Analytics, Mídia de Performance e Consumer Experience." },
+                    { company: "CTRL.365 & AdsPlay", period: "Out/2012 – Dez/2019", role: "COO e Fundador (CTRL.365) · Fundador (AdsPlay, 2017–2019)", highlight: "Scale-up de 2 para 50 pessoas e R$ 10M/ano (Microsoft, Pfizer, Nvidia, Acer, PepsiCo, Colgate-Palmolive, Coty)." },
+                    { company: "SWU Music & Arts Festival", period: "Ago/2011 – Out/2012", role: "Head of Social Media", highlight: "Estratégia digital, operação em tempo real e engajamento nacional em grande escala." },
+                    { company: "Wunderman", period: "Mai/2011 – Ago/2011", role: "Social Media Manager", highlight: "Planejamento e gestão de canais digitais e relacionamento para contas globais." },
+                    { company: "Peralta StrawberryFrog", period: "Abr/2009 – Abr/2011", role: "Creative Digital Planner", highlight: "Planejamento estratégico digital e integração de campanhas multicanal." },
+                    { company: "Cappuccino Digital", period: "Jul/2008 – Fev/2009", role: "Diretor de Arte", highlight: "Direção de arte e concepção de interfaces e experiências digitais." }
                 ],
-                skillsHeading: "COMPETÊNCIAS & IDIOMAS",
-                hardSkillsLabel: "Hard Skills & Ferramentas:",
-                hardSkillsValue: "Automação Cognitiva, BI (Power BI), Lean-Agile, CRM (HubSpot/RD), Estratégia GTM e Make.com.",
+                educationHeading: "FORMAÇÃO ACADÊMICA & CERTIFICAÇÕES DE IA",
+                educationItems: [
+                    { degree: "MBA em Tecnologia para Negócios: Inteligência Artificial, Data Science e Big Data", institution: "PUCRS", completion: "Conclusão: 2021" },
+                    { degree: "MBA em Transformação Digital e Futuro dos Negócios", institution: "PUCRS", completion: "Conclusão: 2021" },
+                    { degree: "Pós-Graduação em Propaganda e Marketing", institution: "Universidade São Judas Tadeu", completion: "Conclusão: 2009" },
+                    { degree: "Especialização em Gerenciamento de Projetos (PMBoK)", institution: "Centro Universitário SENAC SP", completion: "Conclusão: 2009" },
+                    { degree: "Graduação em Design de Mídia Digital", institution: "Impacta Tecnologia", completion: "Conclusão: 2006" }
+                ],
+                certificationsLabel: "Certificações de IA & Stack:",
+                certificationsValue: "OpenAI (Agents and Workflows) · Anthropic (Model Context Protocol: Advanced Topics e AI Fluency: Framework & Foundations) · Java: Consumo de APIs (Alura) · Google Tag Manager (Alura).",
+                skillsHeading: "COMPETÊNCIAS TÉCNICAS & IDIOMAS",
+                skillPillars: [
+                    { label: "Gestão & RevOps:", value: "P&L, EBITDA, Lean Ops, Scrum, Kanban, PMBoK, SLAs, Smarketing, ABM, MQL/SAL/SQL." },
+                    { label: "Dados & BI:", value: "Power BI, Looker, SQL, PostgreSQL/Supabase (RLS/Realtime), PowerQuery, Excel avançado, Monte Carlo, atribuição." },
+                    { label: "IA, MarTech & Dev:", value: "OpenAI API, Google Gemini (Edge Functions Deno/TS), MCP, Make.com, HubSpot, RD Station, Pipedrive, 6sense, Python, HTML/CSS/JS, GTM, Java." },
+                    { label: "Demanda & Criação:", value: "Google Ads, Meta Ads, DV360, Mídia Programática, UX/UI, Direção Criativa, High-Ticket GTM." }
+                ],
                 languagesLabel: "Idiomas:",
-                languagesValue: "Inglês (Fluente / Proficiência Profissional)."
+                languagesValue: "Português (Nativo) · Inglês (Fluente / Full Professional Proficiency)."
             },
             chips: [
                 { id: 1, label: "CADEIRA EXECUTIVA", text: "Como sua experiência se aplica a uma posição de Head de Marketing Operations / RevOps?" },
@@ -466,23 +487,44 @@ export const translations = {
             fileReadErrorAlert: "There was an error reading the file. Please try pasting the text manually.",
             pdf: {
                 filename: "Executive_Dossier_Carlos_Carreira.pdf",
-                roleTitle: "Business Strategist, GTM & Technology Operations",
-                locationLine: "Jaguariúna, SP, Brazil | +55 (11) 9 9478-7501 | cf.carreira@gmail.com | linkedin.com/in/cfcarreira",
-                summaryHeading: "EXECUTIVE SUMMARY",
+                roleTitle: "Business Strategist, Revenue Engineer & Marketing Operations Director (MarOps / RevOps)",
+                locationLine: "Jaguariúna, SP, Brazil | +55 (11) 9 9478-7501 | cf.carreira@gmail.com | cfcarreira.com.br | linkedin.com/in/cfcarreira",
+                summaryHeading: "EXECUTIVE SUMMARY & STRATEGIC FIT",
                 highlightsHeading: "HIGHLIGHTS & CASES ALIGNED WITH YOUR CHALLENGE",
-                educationHeading: "ACADEMIC BACKGROUND",
-                educationItems: [
-                    { degree: "MBA in Business Technology: Artificial Intelligence, Data Science & Big Data", institution: "PUCRS", completion: "Completed: 2021." },
-                    { degree: "MBA in Digital Transformation & Future of Business", institution: "PUCRS", completion: "Completed: 2021." },
-                    { degree: "Specialization in Project Management (PMBOK Methodology)", institution: "SENAC São Paulo University Center", completion: "Completed: 2009." },
-                    { degree: "Postgraduate Degree in Advertising & Marketing", institution: "São Judas Tadeu University", completion: "Completed: 2009." },
-                    { degree: "B.Tech in Digital Media Design", institution: "Impacta Technology College", completion: "Completed: 2006." }
+                conclusionHeading: "CONCLUSION / NEXT STEP",
+                page2Eyebrow: "CARLOS FELIPE CARREIRA · EXECUTIVE TRACK RECORD, EDUCATION & TECHNICAL STACK",
+                experienceHeading: "EXECUTIVE TRACK RECORD (20+ YEARS)",
+                experienceItems: [
+                    { company: "Attimo", period: "Oct/2024 – Present", role: "Commercial & Communications Director / Sales Intelligence & AI Architect", highlight: "High-ticket AI turnaround: 3x revenue in 30 days, +33% AOV, and AI SDR (< 0.1% cost of revenue)." },
+                    { company: "Per4media", period: "Sep/2020 – 2024/2025", role: "CEO & Founder / Senior Operations & Data Strategy Director", highlight: "Partner buyout exit; Lean squad (15 delivering like 50), J&J (-300% CAC / +250% engagement), BI for Samsung Ads & Boehringer." },
+                    { company: "Audaz", period: "Apr/2021 – Sep/2023", role: "Director of Operations, Chief of Performance & Head of Data/Media", highlight: "BI, programmatic and agile turnaround driving record NPS (ZF, MAHLE, Avery Dennison, CPFL, Fleury)." },
+                    { company: "Agência SALA", period: "Aug/2020 – May/2021", role: "Executive Director", highlight: "Executive leadership, operational governance, and integration of creative delivery with performance." },
+                    { company: "FACAMP", period: "Aug/2016 – Oct/2021", role: "Guest Professor of Digital Marketing", highlight: "Executive lecturing in Web Analytics, Performance Media, and Consumer Experience." },
+                    { company: "CTRL.365 & AdsPlay", period: "Oct/2012 – Dec/2019", role: "COO & Founder (CTRL.365) · Founder (AdsPlay, 2017–2019)", highlight: "Scale-up from 2 to 50 people and R$ 10M/yr (Microsoft, Pfizer, Nvidia, Acer, PepsiCo, Colgate-Palmolive, Coty)." },
+                    { company: "SWU Music & Arts Festival", period: "Aug/2011 – Oct/2012", role: "Head of Social Media", highlight: "Digital strategy, real-time war room operations, and nationwide audience activation." },
+                    { company: "Wunderman", period: "May/2011 – Aug/2011", role: "Social Media Manager", highlight: "Social channel strategy and digital relationship management for global enterprise accounts." },
+                    { company: "Peralta StrawberryFrog", period: "Apr/2009 – Apr/2011", role: "Creative Digital Planner", highlight: "Digital strategic planning and multi-channel campaign integration." },
+                    { company: "Cappuccino Digital", period: "Jul/2008 – Feb/2009", role: "Art Director", highlight: "Art direction and design of interactive digital interfaces and brand experiences." }
                 ],
-                skillsHeading: "SKILLS & LANGUAGES",
-                hardSkillsLabel: "Hard Skills & Stack:",
-                hardSkillsValue: "Cognitive Automation, BI (Power BI), Lean-Agile, CRM (HubSpot/RD), GTM Strategy & Make.com.",
+                educationHeading: "ACADEMIC BACKGROUND & AI CERTIFICATIONS",
+                educationItems: [
+                    { degree: "MBA in Business Technology: Artificial Intelligence, Data Science & Big Data", institution: "PUCRS", completion: "Completed: 2021" },
+                    { degree: "MBA in Digital Transformation & Future of Business", institution: "PUCRS", completion: "Completed: 2021" },
+                    { degree: "Postgraduate Degree in Advertising & Marketing", institution: "São Judas Tadeu University", completion: "Completed: 2009" },
+                    { degree: "Specialization in Project Management (PMBoK Methodology)", institution: "SENAC São Paulo University Center", completion: "Completed: 2009" },
+                    { degree: "B.Tech in Digital Media Design", institution: "Impacta Technology College", completion: "Completed: 2006" }
+                ],
+                certificationsLabel: "AI & Technical Certifications:",
+                certificationsValue: "OpenAI (Agents and Workflows) · Anthropic (Model Context Protocol: Advanced Topics & AI Fluency: Framework & Foundations) · Java APIs & Integration (Alura) · Google Tag Manager (Alura).",
+                skillsHeading: "TECHNICAL SKILLS & LANGUAGES",
+                skillPillars: [
+                    { label: "Management & RevOps:", value: "P&L, EBITDA, Lean Ops, Scrum, Kanban, PMBoK, SLAs, Smarketing, ABM, MQL/SAL/SQL funnels." },
+                    { label: "Data & BI:", value: "Power BI, Looker, SQL, PostgreSQL/Supabase (RLS/Realtime), PowerQuery, advanced Excel, Monte Carlo, attribution." },
+                    { label: "AI, MarTech & Dev:", value: "OpenAI API, Google Gemini (Deno/TS Edge Functions), MCP, Make.com, HubSpot, RD Station, Pipedrive, 6sense, Python, HTML/CSS/JS, GTM, Java." },
+                    { label: "Demand & Creative:", value: "Google Ads, Meta Ads, DV360, Programmatic Media, UX/UI, Creative Direction, High-Ticket GTM." }
+                ],
                 languagesLabel: "Languages:",
-                languagesValue: "English (Fluent / Professional Proficiency), Portuguese (Native)."
+                languagesValue: "Portuguese (Native) · English (Fluent / Full Professional Proficiency)."
             },
             chips: [
                 { id: 1, label: "EXECUTIVE ROLE", text: "How does your experience apply to a Head of Marketing Operations / RevOps position?" },
@@ -820,23 +862,44 @@ export const translations = {
             fileReadErrorAlert: "读取文件时发生错误，请尝试手动粘贴文本。",
             pdf: {
                 filename: "高管履历诊断报告_Carlos_Carreira.pdf",
-                roleTitle: "商业战略顾问、GTM 架构与技术运营专家",
-                locationLine: "巴西圣保罗州雅瓜里乌纳 | +55 (11) 9 9478-7501 | cf.carreira@gmail.com | linkedin.com/in/cfcarreira",
-                summaryHeading: "专业匹配摘要",
+                roleTitle: "商业战略顾问、营收工程师与营销运营总监 (MarOps / RevOps)",
+                locationLine: "巴西圣保罗州雅瓜里乌纳 | +55 (11) 9 9478-7501 | cf.carreira@gmail.com | cfcarreira.com.br | linkedin.com/in/cfcarreira",
+                summaryHeading: "专业背景与战略契合度摘要",
                 highlightsHeading: "与挑战高度契合的亮点与案例",
-                educationHeading: "学术背景",
-                educationItems: [
-                    { degree: "商业技术 MBA：人工智能、数据科学与大数据", institution: "PUCRS (南大河州天主教大学)", completion: "毕业时间：2021 年" },
-                    { degree: "数字化转型与商业未来 MBA", institution: "PUCRS (南大河州天主教大学)", completion: "毕业时间：2021 年" },
-                    { degree: "项目管理专业研究生 (PMBOK 方法论)", institution: "SENAC 圣保罗大学中心", completion: "毕业时间：2009 年" },
-                    { degree: "广告与市场营销研究生", institution: "圣犹达大学 (USJT)", completion: "毕业时间：2009 年" },
-                    { degree: "数字媒体设计学士", institution: "Impacta 科技学院", completion: "毕业时间：2006 年" }
+                conclusionHeading: "结论与下一步行动",
+                page2Eyebrow: "CARLOS FELIPE CARREIRA · 20余年高管履历、学术背景与技术栈",
+                experienceHeading: "高管职业履历（20余年）",
+                experienceItems: [
+                    { company: "Attimo", period: "2024年10月 – 至今", role: "商务与传播总监 / 销售智能与AI架构师", highlight: "高客单价AI转型：30天内营收3倍增长、客单价+33%、AI SDR成本低于营收的0.1%。" },
+                    { company: "Per4media", period: "2020年9月 – 2024/2025年", role: "CEO兼创始人 / 高级运营与数据战略总监", highlight: "股权退出；15人精益团队实现50人产能，强生获客成本降300%/互动升250%，三星广告与勃林格BI。" },
+                    { company: "Audaz", period: "2021年4月 – 2023年9月", role: "运营总监、首席绩效官与数据媒体负责人", highlight: "BI、程序化广告与敏捷流程转型，NPS创历史新高（采埃孚、马勒、艾利丹尼森、CPFL、Fleury）。" },
+                    { company: "Agência SALA", period: "2020年8月 – 2021年5月", role: "执行董事", highlight: "统筹公司运营治理，打通创意交付与数字绩效增长闭环。" },
+                    { company: "FACAMP", period: "2016年8月 – 2021年10月", role: "数字营销客座教授", highlight: "讲授Web Analytics、绩效媒体与消费者体验战略课程。" },
+                    { company: "CTRL.365 & AdsPlay", period: "2012年10月 – 2019年12月", role: "COO兼创始人 (CTRL.365) · AdsPlay创始人 (2017–2019)", highlight: "团队从2人扩展至50人、年营收1000万雷亚尔（微软、辉瑞、英伟达、宏碁、百事、高露洁、科蒂）。" },
+                    { company: "SWU 音乐艺术节", period: "2011年8月 – 2012年10月", role: "社交媒体负责人", highlight: "主导大型音乐节实时数字运营、社媒矩阵与全国级互动传播。" },
+                    { company: "Wunderman (伟门)", period: "2011年5月 – 2011年8月", role: "社交媒体经理", highlight: "负责跨国企业客户的社交媒体运营规划与用户关系管理。" },
+                    { company: "Peralta StrawberryFrog", period: "2009年4月 – 2011年4月", role: "创意数字策划师", highlight: "数字战略策划与全渠道整合营销战役执行。" },
+                    { company: "Cappuccino Digital", period: "2008年7月 – 2009年2月", role: "艺术总监", highlight: "数字交互界面视觉设计与品牌体验创意指导。" }
                 ],
-                skillsHeading: "核心技能与语言能力",
-                hardSkillsLabel: "技术栈与核心工具：",
-                hardSkillsValue: "认知自动化、商业智能 (Power BI)、精益敏捷 (Lean-Agile)、CRM (HubSpot/RD)、GTM 战略与 Make.com。",
+                educationHeading: "学术背景与人工智能认证",
+                educationItems: [
+                    { degree: "商业技术 MBA：人工智能、数据科学与大数据", institution: "PUCRS (南大河州天主教大学)", completion: "毕业年份：2021" },
+                    { degree: "数字化转型与商业未来 MBA", institution: "PUCRS (南大河州天主教大学)", completion: "毕业年份：2021" },
+                    { degree: "广告与市场营销研究生", institution: "圣犹达大学 (USJT)", completion: "毕业年份：2009" },
+                    { degree: "项目管理专业研究生 (PMBoK 方法论)", institution: "SENAC 圣保罗大学中心", completion: "毕业年份：2009" },
+                    { degree: "数字媒体设计学士", institution: "Impacta 科技学院", completion: "毕业年份：2006" }
+                ],
+                certificationsLabel: "人工智能与技术认证：",
+                certificationsValue: "OpenAI (Agents and Workflows) · Anthropic (Model Context Protocol: Advanced Topics 与 AI Fluency: Framework & Foundations) · Java API 开发与集成 (Alura) · Google Tag Manager (Alura)。",
+                skillsHeading: "核心技术能力与语言",
+                skillPillars: [
+                    { label: "管理与 RevOps：", value: "P&L、EBITDA、精益运营 (Lean Ops)、Scrum、Kanban、PMBoK、SLA、Smarketing、ABM、MQL/SAL/SQL 漏斗。" },
+                    { label: "数据与商业智能：", value: "Power BI、Looker、SQL、PostgreSQL/Supabase (RLS/Realtime)、PowerQuery、高级 Excel、蒙特卡洛模拟、多触点归因。" },
+                    { label: "AI、MarTech 与开发：", value: "OpenAI API、Google Gemini (Deno/TS Edge Functions)、MCP、Make.com、HubSpot、RD Station、Pipedrive、6sense、Python、HTML/CSS/JS、GTM、Java。" },
+                    { label: "需求增长与创意：", value: "Google Ads、Meta Ads、DV360、程序化广告、UX/UI、创意指导、高客单价 GTM 战略。" }
+                ],
                 languagesLabel: "语言能力：",
-                languagesValue: "英语（流利 / 专业工作语言）、葡萄牙语（母语）。"
+                languagesValue: "葡萄牙语（母语）· 英语（流利 / 专业工作语言）。"
             },
             chips: [
                 { id: 1, label: "高管职位", text: "您的复合型背景如何胜任营销运营负责人 / RevOps 决策岗？" },

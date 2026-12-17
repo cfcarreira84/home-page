@@ -2,6 +2,18 @@
 
 Todas as mudanças relevantes deste projeto seguem o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.0.1] - 2026-12-17
+
+### Alterado
+- **Dossiê PDF em 2 Páginas A4 & Recusa Elegante (`AgentTerminal.tsx`, `translations.ts`, `app/types/html2pdf.d.ts`, `supabase/functions/ai-profiler/index.ts`):**
+  - Reestruturado o template PDF (`Dossie_Executivo_Carlos_Carreira.pdf` / EN / ZH) em 2 páginas A4 balanceadas com quebra forçada (`pageBreakBefore: 'always'` + `pagebreak: { mode: ['css', 'legacy'] }`), incluindo `cfcarreira.com.br` no cabeçalho, Página 1 dedicada à análise sob medida e Página 2 com Trajetória Executiva (10 posições de 2008–presente), Formação Acadêmica + Certificações de IA (OpenAI, Anthropic MCP/AI Fluency, Java APIs, GTM) e Competências por pilar + Idiomas (PT nativo / EN fluente).
+  - Permitido `cases_relacionados: []` em `parseAiProfilerResponse` (`supabase/functions/ai-profiler/index.ts`) e ocultada a seção "Destaques Alinhados" tanto na tela quanto no PDF quando o array vier vazio.
+- **Resiliência E2E (`FilterGrid.tsx`, `AboutSection.tsx`, `tests/test_e2e_compare.py`, `tests/test_ai_profiler.mjs`):**
+  - Desacoplados os seletores de `tests/test_e2e_compare.py` de `aria-label` em PT usando `data-testid` estáveis; adicionados testes unitários cobrindo `cases_relacionados: []`.
+
+### Removido
+- 4 JPGs legados não referenciados em `public/images/` (`ai-sdr.jpg`, `executive-bi.jpg`, `hight-tickets.jpg`, `lean-ops.jpg`), com guarda defensiva em `tools/optimize_assets.py`.
+
 ## [2.0.0] - 2026-12-17
 
 ### Adicionado

@@ -170,9 +170,9 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
         # Testar setas mobile do FilterGrid deslocando o scroll snap
         m_page.locator("#arquitetura").scroll_into_view_if_needed()
         m_page.wait_for_timeout(400)
-        snap_box = m_page.locator("#arquitetura div.snap-x")
+        snap_box = m_page.locator("[data-testid='filter-mobile-carousel']")
         before_scroll = snap_box.evaluate("el => el.scrollLeft")
-        m_page.locator("#arquitetura button[aria-label='Próximo card']").last.click()
+        m_page.locator("[data-testid='filter-mobile-next']").click()
         m_page.wait_for_timeout(500)
         after_scroll = snap_box.evaluate("el => el.scrollLeft")
         assert after_scroll > before_scroll, f"Seta mobile não deslocou scrollLeft ({before_scroll} -> {after_scroll})"
@@ -180,8 +180,8 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
         # Testar legibilidade de AboutSection no mobile sem hover
         m_page.locator("#fundamentacao-base").scroll_into_view_if_needed()
         m_page.wait_for_timeout(300)
-        desc_opacity = m_page.locator("#fundamentacao-base .snap-center p").first.evaluate(
-            "el => parseFloat(getComputedStyle(el.parentElement).opacity)"
+        desc_opacity = m_page.locator("[data-testid='about-formation-desc']").first.evaluate(
+            "el => parseFloat(getComputedStyle(el).opacity)"
         )
         assert desc_opacity == 1.0, f"Descrição em AboutSection oculta no mobile (opacity={desc_opacity})"
 
