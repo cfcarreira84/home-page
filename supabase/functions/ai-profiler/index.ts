@@ -273,7 +273,6 @@ export function parseAiProfilerResponse(rawText: string): ProfilerResponsePayloa
       typeof parsed.analise_fit !== "string" ||
       !parsed.analise_fit.trim() ||
       !Array.isArray(parsed.cases_relacionados) ||
-      parsed.cases_relacionados.length === 0 ||
       typeof parsed.mensagem_conclusao !== "string" ||
       !parsed.mensagem_conclusao.trim()
     ) {

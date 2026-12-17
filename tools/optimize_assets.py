@@ -75,6 +75,9 @@ def optimize_images() -> None:
         (IMAGES_DIR / "lean-ops.jpg", IMAGES_DIR / "og-lean-ops.jpg"),
     ]
     for src, dst in og_specs:
+        if not src.exists():
+            print(f"  [SKIP] {src.name} ausente; mantendo {dst.name}")
+            continue
         with Image.open(src) as im:
             im = ImageOps.exif_transpose(im).convert("RGB")
             og = ImageOps.fit(im, (1200, 630), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))

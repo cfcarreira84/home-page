@@ -91,10 +91,11 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
         page.wait_for_timeout(400)
         warm_count = page.locator("#arquitetura video").count()
         assert 1 <= warm_count <= 5, f"Esperado pré-aquecimento apenas dos 3-5 cards do arco, encontrado {warm_count}"
-        center_card = page.locator("#arquitetura div.cursor-pointer").first
-        if center_card.count() > 0:
-            center_card.hover()
-            page.wait_for_timeout(400)
+        center_card = page.locator("[data-testid='filter-desktop-card-active']")
+        assert center_card.count() == 1, f"Esperado 1 card central ativo no arco, encontrado {center_card.count()}"
+        center_card.scroll_into_view_if_needed()
+        center_card.hover()
+        page.wait_for_timeout(400)
 
         # Testar troca de idioma para EN e ZH + fluxo completo do AgentTerminal (mock)
         page.route("**/functions/v1/ai-profiler", lambda route: route.fulfill(
@@ -115,6 +116,8 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
         page.locator("#sandbox").get_by_text("NEW ANALYSIS").click()
         page.locator("#sandbox textarea").wait_for(timeout=5000)
 
+        assert not console_errors, f"Erros de console desktop: {console_errors}"
+
         # Testar erro/timeout -> Fail-Safe WhatsApp + Nova Análise
         page.unroute("**/functions/v1/ai-profiler")
         page.route("**/functions/v1/ai-profiler", lambda route: route.fulfill(status=503, body='{"error":"unavailable"}'))
@@ -134,14 +137,18 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
             page.wait_for_timeout(300)
             page.screenshot(path=str(out_dir / "desktop-footer.png"))
 
+        unexpected_console_errors = [
+            msg for msg in console_errors
+            if "status of 503" not in msg and "Simulation error: Error: HTTP 503" not in msg
+        ]
         results["desktop"] = {
             "total_mb": round(sum(bytes_by_type.values()) / (1024 * 1024), 2),
             "bytes_by_type_kb": {k: round(v / 1024, 1) for k, v in sorted(bytes_by_type.items())},
             "failed": failed,
-            "console_errors": console_errors,
+            "console_errors": unexpected_console_errors,
         }
         assert not failed, f"Falhas HTTP desktop: {failed}"
-        assert not console_errors, f"Erros de console desktop: {console_errors}"
+        assert not unexpected_console_errors, f"Erros de console desktop: {unexpected_console_errors}"
         ctx.close()
 
         # 2. Mobile 390x844
@@ -170,9 +177,9 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
         # Testar setas mobile do FilterGrid deslocando o scroll snap
         m_page.locator("#arquitetura").scroll_into_view_if_needed()
         m_page.wait_for_timeout(400)
-        snap_box = m_page.locator("#arquitetura div.snap-x")
+        snap_box = m_page.locator("[data-testid='filter-mobile-carousel']")
         before_scroll = snap_box.evaluate("el => el.scrollLeft")
-        m_page.locator("#arquitetura button[aria-label='Próximo card']").last.click()
+        m_page.locator("[data-testid='filter-mobile-next']").click()
         m_page.wait_for_timeout(500)
         after_scroll = snap_box.evaluate("el => el.scrollLeft")
         assert after_scroll > before_scroll, f"Seta mobile não deslocou scrollLeft ({before_scroll} -> {after_scroll})"
@@ -180,8 +187,8 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
         # Testar legibilidade de AboutSection no mobile sem hover
         m_page.locator("#fundamentacao-base").scroll_into_view_if_needed()
         m_page.wait_for_timeout(300)
-        desc_opacity = m_page.locator("#fundamentacao-base .snap-center p").first.evaluate(
-            "el => parseFloat(getComputedStyle(el.parentElement).opacity)"
+        desc_opacity = m_page.locator("[data-testid='about-formation-desc']").first.evaluate(
+            "el => parseFloat(getComputedStyle(el).opacity)"
         )
         assert desc_opacity == 1.0, f"Descrição em AboutSection oculta no mobile (opacity={desc_opacity})"
 

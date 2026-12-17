@@ -143,6 +143,7 @@ function ArsenalDesktopCard({
 
     return (
         <motion.div
+            data-testid={isCenter ? "filter-desktop-card-active" : undefined}
             initial={{ opacity: 0, scale: 0.88 }}
             animate={{
                 x,
@@ -230,8 +231,8 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
     const sectionRef = useRef<HTMLElement>(null);
     const mobileCarouselRef = useRef<HTMLDivElement>(null);
 
-    // Pré-aquece apenas quando a seção se aproxima (300px antes da viewport)
-    const isGridWarm = useInView(sectionRef, { margin: '300px 0px', once: true });
+    // Pré-aquece apenas quando a seção entra efetivamente na viewport (evita montar <video> em y=0)
+    const isGridWarm = useInView(sectionRef, { margin: '0px 0px -50px 0px', once: true });
 
     const getCategoryLabel = (cat: string) => {
         if (cat === "ALL") return lang === 'pt' ? "TODAS" : lang === 'en' ? "ALL" : "全部";
@@ -362,6 +363,7 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
             {/* Carousel Container - Order 2 on Mobile */}
             <div
                 ref={mobileCarouselRef}
+                data-testid="filter-mobile-carousel"
                 className="relative z-20 w-full flex items-center justify-center perspective-[1000px] max-md:perspective-none max-md:order-2 max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:px-[6vw] max-md:gap-[16px] max-md:justify-start max-md:mb-[24px] max-md:scrollbar-hide"
             >
 
@@ -410,6 +412,7 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
             <div className="relative z-30 mt-[550px] flex items-center justify-center gap-6 max-md:hidden">
                 <button
                     type="button"
+                    data-testid="filter-desktop-prev"
                     aria-label="Card anterior"
                     onClick={prevCard}
                     disabled={currentIndex === 0}
@@ -419,6 +422,7 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
                 </button>
                 <button
                     type="button"
+                    data-testid="filter-desktop-next"
                     aria-label="Próximo card"
                     onClick={nextCard}
                     disabled={currentIndex === filteredArsenal.length - 1}
@@ -432,6 +436,7 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
             <div className="hidden max-md:flex max-md:order-3 max-md:w-full max-md:justify-center max-md:gap-[16px] max-md:mb-[32px]">
                 <button
                     type="button"
+                    data-testid="filter-mobile-prev"
                     aria-label="Card anterior"
                     onClick={() => scrollMobileCards(-1)}
                     className="w-[56px] h-[56px] rounded-full border border-[#E6E1D6] flex items-center justify-center text-[#111111] bg-transparent active:scale-95 transition-transform duration-150 cursor-pointer"
@@ -440,6 +445,7 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
                 </button>
                 <button
                     type="button"
+                    data-testid="filter-mobile-next"
                     aria-label="Próximo card"
                     onClick={() => scrollMobileCards(1)}
                     className="w-[56px] h-[56px] rounded-full border border-[#E6E1D6] flex items-center justify-center text-[#111111] bg-transparent active:scale-95 transition-transform duration-150 cursor-pointer"

@@ -63,6 +63,10 @@ export default function AgentTerminal({
         };
     }, []);
 
+    const relatedCases = (aiResponse?.cases_relacionados ?? [])
+        .map((item) => item.trim())
+        .filter(Boolean);
+
     const handleDownloadPDF = async () => {
         if (!pdfRef.current) return;
         try {
@@ -72,9 +76,10 @@ export default function AgentTerminal({
                 filename: t.pdf.filename,
                 image: { type: 'jpeg' as const, quality: 0.98 },
                 html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
-                jsPDF: { unit: 'mm' as const, format: 'a4' as const, orientation: 'portrait' as const }
+                jsPDF: { unit: 'mm' as const, format: 'a4' as const, orientation: 'portrait' as const },
+                pagebreak: { mode: ['css', 'legacy'] as ('css' | 'legacy')[] }
             };
-            html2pdf().set(opt).from(pdfRef.current).save();
+            await html2pdf().set(opt).from(pdfRef.current).save();
         } catch (error) {
             console.error('Erro ao gerar PDF:', error);
             alert(t.pdfErrorAlert);
@@ -448,20 +453,22 @@ export default function AgentTerminal({
                             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                             className="flex flex-col flex-1 p-[40px] max-md:p-[24px]"
                         >
-                            <p className="font-sans text-[16px] text-[#111111] mb-[24px] leading-relaxed">
+                            <p className="font-sans text-[16px] text-[#111111] mb-[24px] leading-relaxed whitespace-pre-line">
                                 {aiResponse.analise_fit}
                             </p>
 
-                            <div className="mb-[24px]">
-                                <h4 className="font-sans font-bold text-[14px] text-[#111111] uppercase tracking-wider mb-[12px]">
-                                    {t.highlightsTitle}
-                                </h4>
-                                <ul className="list-disc pl-5 font-sans text-[15px] text-[#111111] leading-relaxed space-y-2">
-                                    {aiResponse.cases_relacionados?.map((item, idx) => (
-                                        <li key={idx}>{item}</li>
-                                    ))}
-                                </ul>
-                            </div>
+                            {relatedCases.length > 0 && (
+                                <div className="mb-[24px]">
+                                    <h4 className="font-sans font-bold text-[14px] text-[#111111] uppercase tracking-wider mb-[12px]">
+                                        {t.highlightsTitle}
+                                    </h4>
+                                    <ul className="list-disc pl-5 font-sans text-[15px] text-[#111111] leading-relaxed space-y-2">
+                                        {relatedCases.map((item, idx) => (
+                                            <li key={idx}>{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
 
                             <div className="border-l-2 border-[#111111]/20 pl-4 py-1 mb-[40px]">
                                 <p className="font-sans italic text-[15px] text-[#666666] leading-relaxed">
@@ -540,47 +547,134 @@ export default function AgentTerminal({
                 </AnimatePresence>
             </div>
 
-            {/* O Template Fantasma para o PDF (100% i18n PT/EN/ZH) */}
+            {/* O Template Fantasma para o PDF (2 páginas A4 equilibradas, 100% i18n PT/EN/ZH, cores hex explícitas para html2canvas) */}
             {aiResponse && (
                 <div className="absolute top-0 left-0 h-0 w-0 overflow-hidden pointer-events-none">
-                    <div ref={pdfRef} className="w-[794px] p-14 box-border break-words" style={{ backgroundColor: '#ffffff', color: '#000000' }}>
+                    <div ref={pdfRef} className="w-[794px] box-border break-words" style={{ backgroundColor: '#ffffff', color: '#111827' }}>
 
-                        <p className="text-3xl font-bold uppercase">CARLOS FELIPE CARREIRA</p>
-                        <p className="text-lg mb-2" style={{ color: '#374151' }}>{t.pdf.roleTitle}</p>
-                        <p className="text-sm mb-4 pb-4 border-b" style={{ color: '#4b5563', borderColor: '#d1d5db' }}>
-                            {t.pdf.locationLine}
-                        </p>
+                        {/* PÁGINA 1 — ANÁLISE SOB MEDIDA (IA) */}
+                        <div className="px-12 pt-11 pb-8" style={{ backgroundColor: '#ffffff' }}>
+                            <div className="pb-4 mb-5" style={{ borderBottom: '1px solid #d1d5db' }}>
+                                <p className="text-[24px] font-bold uppercase tracking-tight" style={{ color: '#111827' }}>
+                                    CARLOS FELIPE CARREIRA
+                                </p>
+                                <p className="text-[13.5px] font-medium mt-0.5" style={{ color: '#374151' }}>
+                                    {t.pdf.roleTitle}
+                                </p>
+                                <p className="text-[11px] mt-1.5" style={{ color: '#4b5563' }}>
+                                    {t.pdf.locationLine}
+                                </p>
+                            </div>
 
-                        <h3 className="font-bold text-lg mt-6 mb-2 uppercase tracking-wider">{t.pdf.summaryHeading}</h3>
-                        <p className="mb-6 text-[14px] leading-relaxed text-justify">{aiResponse.analise_fit}</p>
+                            <h3 className="font-bold text-[12px] mb-2 uppercase tracking-wider" style={{ color: '#111827' }}>
+                                {t.pdf.summaryHeading}
+                            </h3>
+                            <p className="mb-5 text-[12.5px] leading-[1.55] text-justify whitespace-pre-line" style={{ color: '#1f2937' }}>
+                                {aiResponse.analise_fit}
+                            </p>
 
-                        <h3 className="font-bold mb-2">{t.pdf.highlightsHeading}</h3>
-                        <ul className="list-disc pl-5 mb-6 text-sm space-y-2">
-                            {aiResponse.cases_relacionados.map((item, idx) => (
-                                <li key={idx}>{item}</li>
-                            ))}
-                        </ul>
+                            {relatedCases.length > 0 && (
+                                <div className="mb-5">
+                                    <h3 className="font-bold text-[12px] mb-2 uppercase tracking-wider" style={{ color: '#111827' }}>
+                                        {t.pdf.highlightsHeading}
+                                    </h3>
+                                    <ul className="list-disc pl-5 text-[12.5px] leading-[1.45] space-y-1.5" style={{ color: '#1f2937' }}>
+                                        {relatedCases.map((item, idx) => (
+                                            <li key={idx}>{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
 
-                        <h3 className="font-bold mb-2 text-base">{t.pdf.educationHeading}</h3>
-                        <ul className="list-disc pl-5 mb-6 text-[13px] space-y-1">
-                            {t.pdf.educationItems.map((edu, idx) => (
-                                <li key={idx}>
-                                    <strong>{edu.degree}</strong> – {edu.institution} <span style={{ color: '#6b7280' }}>| {edu.completion}</span>
-                                </li>
-                            ))}
-                        </ul>
+                            <div
+                                className="px-4 py-3 mt-2"
+                                style={{
+                                    backgroundColor: '#f8fafc',
+                                    borderLeft: '3px solid #111827',
+                                    borderRadius: '4px',
+                                    breakInside: 'avoid',
+                                    pageBreakInside: 'avoid',
+                                }}
+                            >
+                                <p className="text-[11px] font-bold uppercase tracking-wider mb-1" style={{ color: '#111827' }}>
+                                    {t.pdf.conclusionHeading}
+                                </p>
+                                <p className="text-[12.5px] italic leading-[1.5]" style={{ color: '#374151' }}>
+                                    {aiResponse.mensagem_conclusao}
+                                </p>
+                            </div>
+                        </div>
 
-                        <h3 className="font-bold mb-2 text-base">{t.pdf.skillsHeading}</h3>
-                        <ul className="list-disc pl-5 mb-6 pb-4 border-b text-[13px] space-y-1" style={{ borderColor: '#d1d5db' }}>
-                            <li>
-                                <strong>{t.pdf.hardSkillsLabel}</strong> {t.pdf.hardSkillsValue}
-                            </li>
-                            <li>
-                                <strong>{t.pdf.languagesLabel}</strong> {t.pdf.languagesValue}
-                            </li>
-                        </ul>
+                        {/* PÁGINA 2 — TRAJETÓRIA EXECUTIVA, FORMAÇÃO, CERTIFICAÇÕES & STACK */}
+                        <div
+                            className="px-12 pt-11 pb-8"
+                            style={{
+                                backgroundColor: '#ffffff',
+                                pageBreakBefore: 'always',
+                                breakBefore: 'page',
+                            }}
+                        >
+                            <p
+                                className="text-[10px] font-bold uppercase tracking-widest pb-2 mb-4"
+                                style={{ color: '#6b7280', borderBottom: '1px solid #e5e7eb' }}
+                            >
+                                {t.pdf.page2Eyebrow}
+                            </p>
 
-                        <p className="text-sm italic" style={{ color: '#4b5563' }}>{aiResponse.mensagem_conclusao}</p>
+                            <div className="mb-5">
+                                <h3 className="font-bold text-[12px] mb-2.5 uppercase tracking-wider" style={{ color: '#111827' }}>
+                                    {t.pdf.experienceHeading}
+                                </h3>
+                                <div className="space-y-1.5">
+                                    {t.pdf.experienceItems.map((exp, idx) => (
+                                        <div key={idx} className="text-[10.5px] leading-[1.35]">
+                                            <div className="flex justify-between items-baseline">
+                                                <p style={{ color: '#111827' }}>
+                                                    <strong>{exp.company}</strong> — <span style={{ color: '#1f2937' }}>{exp.role}</span>
+                                                </p>
+                                                <span className="shrink-0 ml-3 font-medium" style={{ color: '#4b5563' }}>
+                                                    {exp.period}
+                                                </span>
+                                            </div>
+                                            <p style={{ color: '#4b5563' }}>{exp.highlight}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="mb-5" style={{ breakInside: 'avoid', pageBreakInside: 'avoid' }}>
+                                <h3 className="font-bold text-[12px] mb-2 uppercase tracking-wider" style={{ color: '#111827' }}>
+                                    {t.pdf.educationHeading}
+                                </h3>
+                                <ul className="list-disc pl-4 mb-2.5 text-[10.5px] leading-[1.35] space-y-1" style={{ color: '#1f2937' }}>
+                                    {t.pdf.educationItems.map((edu, idx) => (
+                                        <li key={idx}>
+                                            <strong>{edu.degree}</strong> – {edu.institution}{' '}
+                                            <span style={{ color: '#6b7280' }}>| {edu.completion}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <p className="text-[10.5px] leading-[1.4]" style={{ color: '#1f2937' }}>
+                                    <strong>{t.pdf.certificationsLabel}</strong> {t.pdf.certificationsValue}
+                                </p>
+                            </div>
+
+                            <div style={{ breakInside: 'avoid', pageBreakInside: 'avoid' }}>
+                                <h3 className="font-bold text-[12px] mb-2 uppercase tracking-wider" style={{ color: '#111827' }}>
+                                    {t.pdf.skillsHeading}
+                                </h3>
+                                <div className="grid grid-cols-2 gap-x-5 gap-y-2 mb-3 text-[10.5px] leading-[1.35]" style={{ color: '#1f2937' }}>
+                                    {t.pdf.skillPillars.map((pillar, idx) => (
+                                        <div key={idx}>
+                                            <strong>{pillar.label}</strong> {pillar.value}
+                                        </div>
+                                    ))}
+                                </div>
+                                <p className="text-[10.5px] pt-2" style={{ borderTop: '1px solid #e5e7eb', color: '#1f2937' }}>
+                                    <strong>{t.pdf.languagesLabel}</strong> {t.pdf.languagesValue}
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             )}

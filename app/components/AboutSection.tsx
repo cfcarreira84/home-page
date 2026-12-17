@@ -171,7 +171,7 @@ export default function AboutSection({ theme }: AboutSectionProps) {
                     className={`relative z-20 flex gap-[32px] w-full px-[4vw] pb-[48px] overflow-x-auto snap-x snap-mandatory scrollbar-hide max-md:px-[6vw] max-md:gap-[16px] ${isDragging ? 'cursor-grabbing select-none snap-none' : 'cursor-grab'}`}
                 >
                     {formations.map((item) => (
-                        <div key={item.id} className="shrink-0 w-[480px] h-[640px] max-md:w-[85vw] max-md:h-[500px] snap-center bg-[#131416] rounded-[40px] max-md:rounded-[32px] flex flex-col justify-between relative overflow-hidden cursor-pointer group shadow-2xl border border-white/10">
+                        <div key={item.id} data-testid="about-formation-card" className="shrink-0 w-[480px] h-[640px] max-md:w-[85vw] max-md:h-[500px] snap-center bg-[#131416] rounded-[40px] max-md:rounded-[32px] flex flex-col justify-between relative overflow-hidden cursor-pointer group shadow-2xl border border-white/10">
 
                             {/* Imagem de Fundo com Hover Zoom no Desktop */}
                             <Image
@@ -204,7 +204,7 @@ export default function AboutSection({ theme }: AboutSectionProps) {
                                         {item.title}
                                     </h4>
 
-                                    <div className="max-md:h-auto md:h-[100px] flex flex-col opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 ease-out md:delay-100">
+                                    <div data-testid="about-formation-desc" className="max-md:h-auto md:h-[100px] flex flex-col opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 ease-out md:delay-100">
                                         <p className="font-sans text-[16px] max-md:text-[14px] text-white/85 md:text-white/70 font-normal leading-[1.5]">
                                             {item.text}
                                         </p>

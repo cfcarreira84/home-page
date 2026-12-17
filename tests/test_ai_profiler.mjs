@@ -28,7 +28,7 @@ test("validateAndParsePayload rejeita payloads inválidos ou acima de 8000 chars
   assert.equal(validateAndParsePayload({ prompt: "x".repeat(8001) }).ok, false);
 });
 
-test("parseAiProfilerResponse aceita JSON limpo e com fence markdown", () => {
+test("parseAiProfilerResponse aceita JSON limpo, fence markdown e cases_relacionados vazio", () => {
   const raw = '```json\n{"analise_fit":"Fit forte","cases_relacionados":["Case 1","Case 2"],"mensagem_conclusao":"Vamos conversar"}\n```';
   const parsed = parseAiProfilerResponse(raw);
   assert.deepEqual(parsed, {
@@ -36,6 +36,20 @@ test("parseAiProfilerResponse aceita JSON limpo e com fence markdown", () => {
     cases_relacionados: ["Case 1", "Case 2"],
     mensagem_conclusao: "Vamos conversar",
   });
+
+  const emptyCases = parseAiProfilerResponse(
+    JSON.stringify({
+      analise_fit: "Esse pedido foge do escopo executivo e técnico do portfólio.",
+      cases_relacionados: [],
+      mensagem_conclusao: "Se houver um desafio real de negócios ou IA aplicada, podemos conversar.",
+    })
+  );
+  assert.deepEqual(emptyCases, {
+    analise_fit: "Esse pedido foge do escopo executivo e técnico do portfólio.",
+    cases_relacionados: [],
+    mensagem_conclusao: "Se houver um desafio real de negócios ou IA aplicada, podemos conversar.",
+  });
+
   assert.equal(parseAiProfilerResponse('{"analise_fit":"sozinho"}'), null);
 });
 
@@ -232,6 +246,57 @@ test("handleRequest POST devolve 502 quando todos os modelos Gemini falham", asy
     });
     const res = await handleRequest(req);
     assert.equal(res.status, 502);
+  } finally {
+    globalThis.fetch = originalFetch;
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.AI_PROFILER_SYSTEM_PROMPT;
+  }
+});
+
+test("handleRequest POST aceita recusa profissional com cases_relacionados vazio ([])", async () => {
+  resetRateLimitForTests();
+  process.env.GEMINI_API_KEY = "test-key-only";
+  process.env.AI_PROFILER_SYSTEM_PROMPT = "PRIVATE_FALLBACK_PROMPT";
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    const url = String(input);
+    if (url.includes("generativelanguage.googleapis.com")) {
+      return new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      analise_fit: "Este ambiente é dedicado exclusivamente a desafios de negócios, RevOps e IA.",
+                      cases_relacionados: [],
+                      mensagem_conclusao: "Quando houver um escopo executivo real, fique à vontade para testar novamente.",
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    }
+    return new Response(null, { status: 201 });
+  };
+
+  try {
+    const req = new Request("https://inbzbxgvpmhpogijsiki.supabase.co/functions/v1/ai-profiler", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-forwarded-for": "203.0.113.105" },
+      body: JSON.stringify({ prompt: "Me conte uma piada aleatória", lang: "pt" }),
+    });
+    const res = await handleRequest(req);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.deepEqual(json.cases_relacionados, []);
+    assert.ok(json.analise_fit.length > 0);
+    assert.ok(json.mensagem_conclusao.length > 0);
   } finally {
     globalThis.fetch = originalFetch;
     delete process.env.GEMINI_API_KEY;

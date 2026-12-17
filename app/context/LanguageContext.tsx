@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useSyncExternalStore, ReactNode } from 'react';
 
 export type Language = 'pt' | 'en' | 'zh';
 
@@ -9,40 +9,73 @@ interface LanguageContextProps {
     setLanguage: (lang: Language) => void;
 }
 
+const LANG_CHANGE_EVENT = 'cf-lang-change';
+
+function isSupportedLanguage(value: string | null): value is Language {
+    return value === 'pt' || value === 'en' || value === 'zh';
+}
+
+function getClientLanguage(): Language {
+    if (typeof window === 'undefined') return 'pt';
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get('lang');
+    if (isSupportedLanguage(urlLang)) {
+        return urlLang;
+    }
+    try {
+        const savedLang = sessionStorage.getItem('preferred_lang');
+        if (isSupportedLanguage(savedLang)) {
+            return savedLang;
+        }
+    } catch {
+        // Ignora indisponibilidade de sessionStorage em modos restritos
+    }
+    return 'pt';
+}
+
+function subscribeLanguage(onStoreChange: () => void): () => void {
+    if (typeof window === 'undefined') return () => {};
+    window.addEventListener('popstate', onStoreChange);
+    window.addEventListener(LANG_CHANGE_EVENT, onStoreChange);
+    return () => {
+        window.removeEventListener('popstate', onStoreChange);
+        window.removeEventListener(LANG_CHANGE_EVENT, onStoreChange);
+    };
+}
+
 const LanguageContext = createContext<LanguageContextProps>({
     lang: 'pt',
     setLanguage: () => {}
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-    const [lang, setLangState] = useState<Language>('pt');
+    const lang = useSyncExternalStore<Language>(
+        subscribeLanguage,
+        getClientLanguage,
+        () => 'pt'
+    );
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
-
-        // 1. Ler da URL (query param ?lang=en / ?lang=zh / ?lang=pt)
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'en' ? 'en' : 'pt-BR';
         const params = new URLSearchParams(window.location.search);
-        const urlLang = params.get('lang') as Language;
-
-        if (urlLang && (urlLang === 'pt' || urlLang === 'en' || urlLang === 'zh')) {
-            setLangState(urlLang);
-            sessionStorage.setItem('preferred_lang', urlLang);
-            document.documentElement.lang = urlLang === 'zh' ? 'zh-CN' : urlLang === 'en' ? 'en' : 'pt-BR';
-            return;
+        const urlLang = params.get('lang');
+        if (isSupportedLanguage(urlLang)) {
+            try {
+                sessionStorage.setItem('preferred_lang', urlLang);
+            } catch {
+                // Ignora indisponibilidade de sessionStorage
+            }
         }
-
-        // 2. Se não houver na URL, buscar preferência salva na sessão
-        const savedLang = sessionStorage.getItem('preferred_lang') as Language;
-        if (savedLang && (savedLang === 'pt' || savedLang === 'en' || savedLang === 'zh')) {
-            setLangState(savedLang);
-            document.documentElement.lang = savedLang === 'zh' ? 'zh-CN' : savedLang === 'en' ? 'en' : 'pt-BR';
-        }
-    }, []);
+    }, [lang]);
 
     const setLanguage = (newLang: Language) => {
-        setLangState(newLang);
         if (typeof window !== 'undefined') {
-            sessionStorage.setItem('preferred_lang', newLang);
+            try {
+                sessionStorage.setItem('preferred_lang', newLang);
+            } catch {
+                // Ignora indisponibilidade de sessionStorage
+            }
             document.documentElement.lang = newLang === 'zh' ? 'zh-CN' : newLang === 'en' ? 'en' : 'pt-BR';
 
             // Atualiza URL preservando pathname e query params para compartilhamento
@@ -53,6 +86,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
                 url.searchParams.set('lang', newLang);
             }
             window.history.pushState({}, '', url.toString());
+            window.dispatchEvent(new Event(LANG_CHANGE_EVENT));
         }
     };
 
@@ -66,4 +100,3 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 export function useLanguage() {
     return useContext(LanguageContext);
 }
-
