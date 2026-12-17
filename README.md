@@ -1,35 +1,53 @@
-# C.F. Carreira // AI Profiler & Lean Ops Portfolio
+# C.F. Carreira // AI Profiler & Lean Ops Portfolio (`cfcarreira.com.br`)
 
-Criei um ecossistema para deixar de ser um simples portfólio digital e ser em uma máquina autônoma de geração e qualificação de leads B2B. 
+Portfólio interativo de engenharia de receita, inteligência artificial aplicada e operações enxutas (Next.js 16, React 19, Tailwind CSS v4, Framer Motion 13 e Supabase Edge Functions), com suporte trilíngue (`PT`, `EN`, `ZH`) e case study técnico completo em `/lean-ops`.
 
-Fundi engenharia de software, inteligência artificial e psicologia de vendas em um único fluxo.
+---
 
-Abaixo está a radiografia completa da nossa infraestrutura, dividida pelos quatro pilares fundamentais do projeto, evidenciando o como e o porquê de cada decisão.
+## 1. Arquitetura e Fluxo do Sistema
 
-## 1. Arquitetura Serverless e Integrações (O Motor) 
-Construímos um backend totalmente desacoplado do site (Next.js), garantindo que a sua aplicação front-end permaneça levíssima e imune a travamentos.
+- **SSR & SEO Canônico (`https://cfcarreira.com.br`):**
+  - `app/page.tsx` renderiza a Home no servidor (Server Component) sem bloquear seções abaixo da dobra com `ssr: false`.
+  - `app/layout.tsx`, `app/lean-ops/layout.tsx`, `app/robots.ts` e `app/sitemap.ts` utilizam `NEXT_PUBLIC_SITE_URL` com fallback canônico `https://cfcarreira.com.br`, metadados OpenGraph/Twitter (`1200×630` otimizados), JSON-LD e `font-display: swap`.
+- **Motion Compositor-Only & Acessibilidade:**
+  - Abertura imediata do Hero com `<link rel="preload">` no `poster` WebP do Slide 1 e controle de decodificação de vídeo na troca de slides.
+  - Barra de navegação (`Navbar.tsx`) com `IntersectionObserver` zero-reflow no scroll e links `next/link` preservando `?lang=`.
+  - Formas flutuantes (`FloatingShape.tsx`) com CSS `animation-composition: add` em proporções irracionais (`1x / 1.45x / 1.83x`), pausa automática fora da viewport (`useInView`) e suporte global a `<MotionConfig reducedMotion="user">`.
+  - `FilterGrid.tsx`: entrada orgânica nos botões de filtro e **carregamento sob demanda dos 19 vídeos** apenas no hover/foco do card ativo no desktop (zero `<video autoPlay>` ocultos ao abrir a página), além de navegação por setas mobile no scroll snap.
+- **Eficiência Client-Side & Criativos:**
+  - `AgentTerminal.tsx` carrega `pdfjs-dist`, `tesseract.js` e `html2pdf.js` estritamente sob demanda quando o visitante anexa um PDF/imagem ou exporta o dossiê A4.
+  - Imagens otimizadas (`<= 1920px`), `sizes` precisos em todos os `<Image fill>`, `formats: ['image/avif', 'image/webp']`, cache HTTP de 30 dias em `next.config.ts` e `poster` WebP + fallback H.264 MP4 (`+faststart`) para os vídeos do Hero e `/lean-ops`.
+- **Backend AI Profiler (Supabase Edge Function + Caminho A / Telemetria V2):**
+  - `supabase/functions/ai-profiler/index.ts` (Deno/TS) valida o payload preservando formatação original (`\n` e aspas), aplica rate limiting, carrega o `system_prompt` **de forma privada** a partir da tabela `public.ai_profiler_config` (RLS restritiva, leitura somente via `SUPABASE_SERVICE_ROLE_KEY`, com fallback para Secret `AI_PROFILER_SYSTEM_PROMPT` — nunca versionado no repositório público), chama a API Google Gemini com fallback automático entre modelos (`GEMINI_API_KEY` via Secret no Supabase) e grava telemetria V2 (`supabase/migrations/20261217000000_ai_profiler_v2.sql`) preservando as premissas da V1.
+  - O front-end possui `AbortController` (timeout de 20s) e fallback comercial Fail-Safe PLG direto para WhatsApp.
+  - `.github/workflows/supabase-keepalive.yml` executa ping leve somente leitura a cada 3 dias na REST API do `LABS_SANDBOX` para evitar pausa por inatividade no plano Free.
 
-* **A Esteira (Make.com):** Atua como o maestro da operação, recebendo o texto via Webhook e roteando os dados. A escolha pelo Make garantiu custo zero de infraestrutura e extrema facilidade de manutenção.
-* **O Cérebro (Google Gemini):** Após testarmos um modelo superestruturado (v5.0), fizemos um rollback estratégico para a versão persuasiva (v4.0). A IA não cospe apenas dados, ela argumenta, contorna objeções (como a falta de experiência em um setor específico) e cria pontes entre o seu histórico e a dor do cliente.
-* **Telemetria Avançada (Supabase):** Posicionamos o banco de dados no final da esteira. Em vez de apenas contar acessos, o Supabase grava a requisição do usuário e a resposta exata da IA. Isso transforma o banco em uma ferramenta de Business Intelligence e Quality Assurance, permitindo que você audite o que o mercado está buscando e como a IA está vendendo o seu perfil.
+---
 
-## 2. Eficiência Operacional e Segurança (Lean Ops)
-A premissa foi manter o teto de gastos rigorosamente controlado, transferindo o trabalho pesado para o computador do usuário final.
+## 2. Variáveis de Ambiente
 
-* **Extração Client-Side (Tesseract & PDF.js):** Em vez de enviar PDFs ou imagens pesadas para a nuvem, instalamos motores de leitura ótica (OCR) no próprio navegador do usuário. O celular ou PC do recrutador faz o processamento pesado e envia apenas um texto leve (bytes) para o seu webhook. Isso blinda o seu limite de banda no Make.com e elimina custos com APIs de visão computacional.
-* **Sanitização de Dados:** Implementamos um filtro invisível no front-end que remove quebras de linha e caracteres especiais (como aspas duplas) antes do envio, evitando que usuários quebrem o JSON do backend ao colar textos mal formatados.
+| Variável | Onde | Finalidade |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Vercel / `.env.local` | URL canônica (`https://cfcarreira.com.br`) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Vercel / `.env.local` | URL do projeto `LABS_SANDBOX` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel / `.env.local` | Chave pública `anon` do `LABS_SANDBOX` |
+| `GEMINI_API_KEY` | Supabase Secret (`LABS_SANDBOX`) | Chave da API Google Gemini (nunca no front-end) |
 
-## 3. UX/UI e Fricção Zero (A Experiência C-Level)
-O design foi pensado para dois perfis de altíssima exigência: headhunters sobrecarregados e executivos sem tempo.
+---
 
-* **Ditado por Voz (Web Speech API):** Reduzimos o atrito a zero. O usuário não precisa digitar um desafio complexo; ele clica no microfone e fala. O uso da API nativa dos navegadores evitou a dependência de serviços pagos de transcrição.
-* **Contingência Comercial (Fail-Safe PLG):** Se o Make.com falhar ou atingir o limite mensal de operações, a tela não congela. O sistema intercepta o erro (CORS ou Timeout) e exibe a tela de "Limite de Lean Ops Atingido", transformando uma falha técnica em um gatilho de escassez e exclusividade, direcionando o lead imediatamente para o seu WhatsApp.
+## 3. Desenvolvimento e Validação
 
-## 4. Engenharia de Documentos (O Template Fantasma)
-Resolvemos o problema crônico de exportação de PDFs em aplicações web (onde o documento fica parecendo um "print" distorcido da tela).
+```bash
+npm ci
+npm run dev
+```
 
-* **Canvas A4 Híbrido:** Criamos uma div oculta perfeitamente dimensionada para o formato A4 (794px). Ela absorve a análise dinâmica e os cases gerados pela IA, combinando-os com uma base estática inegociável (seus MBAs na PUCRS, certificações e idiomas).  
-* **Design Executivo:** O uso de alinhamento justificado e a precisão das margens internas (p-14) via Tailwind garantiram que o documento não sofresse cortes na impressão.
-* **Mitigação do Viés de "Overqualified":** Substituímos o título agressivo de C-Level no cabeçalho por um termo guarda-chuva estratégico (Estrategista de Negócios, GTM & Operações de Tecnologia). Isso garante que o documento seja digerido sem atritos por qualquer sistema ATS (Gupy, Kenoby) ou recrutador, servindo perfeitamente desde posições de gestão operacional até cadeiras de diretoria.  
-
-Temos em mãos um produto polido, blindado contra falhas comuns de infraestrutura e otimizado para conversão de alto impacto. O código está pronto para a compilação final e o deploy em produção.
+### Suíte de verificação
+```bash
+python tools/validate_project.py
+node --test tests/test_ai_profiler.mjs
+npx tsc --noEmit
+npm run lint
+npm run build
+python tests/test_e2e_compare.py --url http://127.0.0.1:3000
+```
