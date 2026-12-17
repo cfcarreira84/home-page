@@ -230,8 +230,8 @@ export default function FilterGrid({ activeFilter, setActiveFilter, theme }: Fil
     const sectionRef = useRef<HTMLElement>(null);
     const mobileCarouselRef = useRef<HTMLDivElement>(null);
 
-    // Pré-aquece apenas quando a seção se aproxima (300px antes da viewport)
-    const isGridWarm = useInView(sectionRef, { margin: '300px 0px', once: true });
+    // Pré-aquece apenas quando a seção entra efetivamente na viewport (evita montar <video> em y=0)
+    const isGridWarm = useInView(sectionRef, { margin: '0px 0px -50px 0px', once: true });
 
     const getCategoryLabel = (cat: string) => {
         if (cat === "ALL") return lang === 'pt' ? "TODAS" : lang === 'en' ? "ALL" : "全部";
