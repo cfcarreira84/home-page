@@ -116,6 +116,8 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
         page.locator("#sandbox").get_by_text("NEW ANALYSIS").click()
         page.locator("#sandbox textarea").wait_for(timeout=5000)
 
+        assert not console_errors, f"Erros de console desktop: {console_errors}"
+
         # Testar erro/timeout -> Fail-Safe WhatsApp + Nova Análise
         page.unroute("**/functions/v1/ai-profiler")
         page.route("**/functions/v1/ai-profiler", lambda route: route.fulfill(status=503, body='{"error":"unavailable"}'))
@@ -135,14 +137,18 @@ def run_browser_checks(base_url: str, out_dir: Path | None) -> dict:
             page.wait_for_timeout(300)
             page.screenshot(path=str(out_dir / "desktop-footer.png"))
 
+        unexpected_console_errors = [
+            msg for msg in console_errors
+            if "status of 503" not in msg and "Simulation error: Error: HTTP 503" not in msg
+        ]
         results["desktop"] = {
             "total_mb": round(sum(bytes_by_type.values()) / (1024 * 1024), 2),
             "bytes_by_type_kb": {k: round(v / 1024, 1) for k, v in sorted(bytes_by_type.items())},
             "failed": failed,
-            "console_errors": console_errors,
+            "console_errors": unexpected_console_errors,
         }
         assert not failed, f"Falhas HTTP desktop: {failed}"
-        assert not console_errors, f"Erros de console desktop: {console_errors}"
+        assert not unexpected_console_errors, f"Erros de console desktop: {unexpected_console_errors}"
         ctx.close()
 
         # 2. Mobile 390x844
