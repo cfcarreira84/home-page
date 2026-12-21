@@ -20,7 +20,7 @@ Portfólio interativo de engenharia de receita, inteligência artificial aplicad
 - **Backend AI Profiler (Supabase Edge Function + Caminho A / Telemetria V2):**
   - `supabase/functions/ai-profiler/index.ts` (Deno/TS) valida o payload preservando formatação original (`\n` e aspas), aplica rate limiting, carrega o `system_prompt` **de forma privada** a partir da tabela `public.ai_profiler_config` (RLS restritiva, leitura somente via `SUPABASE_SERVICE_ROLE_KEY`, com fallback para Secret `AI_PROFILER_SYSTEM_PROMPT` — nunca versionado no repositório público), chama a API Google Gemini com fallback automático entre modelos (`GEMINI_API_KEY` via Secret no Supabase) e grava telemetria V2 (`supabase/migrations/20261217000000_ai_profiler_v2.sql`) preservando as premissas da V1.
   - O front-end possui `AbortController` (timeout de 20s) e fallback comercial Fail-Safe PLG direto para WhatsApp.
-  - `.github/workflows/supabase-keepalive.yml` chama todo dia (5 consultas) a função `public.keepalive()` do `LABS_SANDBOX` (`SELECT now()`, sem acesso a tabelas; `supabase/migrations/20261221000000_keepalive.sql`) para evitar pausa por inatividade no plano Free.
+  - O repositório privado `supabase-keepalive` (fora deste, porque o GitHub desliga rotinas agendadas de repositórios públicos após 60 dias sem atividade) chama todo dia (5 consultas) a função `public.keepalive()` do `LABS_SANDBOX` (`SELECT now()`, sem acesso a tabelas; `supabase/migrations/20261221000000_keepalive.sql`) para evitar pausa por inatividade no plano Free.
 
 ---
 
