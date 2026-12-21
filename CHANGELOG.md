@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes deste projeto seguem o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.0.3] - 2026-12-21
+
+### Removido
+- **Keep-Alive do Supabase (`.github/workflows/supabase-keepalive.yml`):** a rotina passou para o repositório privado `supabase-keepalive`, porque o GitHub desliga rotinas agendadas de repositórios públicos após 60 dias sem atividade. A função `public.keepalive()` continua em uso.
+
 ## [2.0.2] - 2026-12-21
 
 ### Corrigido
