@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes deste projeto seguem o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.0.2] - 2026-12-21
+
+### Corrigido
+- **Keep-Alive do Supabase (`.github/workflows/supabase-keepalive.yml`):** a raiz `GET /rest/v1/` passou a exigir chave secreta e respondia 401 com a chave `anon`. O workflow agora chama `public.keepalive()` (`supabase/migrations/20261221000000_keepalive.sql`), que executa uma consulta real no banco sem acessar tabelas, todo dia (5 consultas), e mostra a resposta do Supabase no log.
+
 ## [2.0.1] - 2026-12-17
 
 ### Alterado

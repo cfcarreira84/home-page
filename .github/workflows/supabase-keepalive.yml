@@ -2,8 +2,9 @@ name: Supabase Keep-Alive (LABS_SANDBOX)
 
 on:
   schedule:
-    # Ping leve somente leitura a cada 3 dias (evita pausa por 7 dias de inatividade no plano Free)
-    - cron: '17 9 */3 * *'
+    # Todo dia, 5 consultas leves (o plano Free pausa após uma semana com pouca atividade;
+    # o Supabase recomenda "a few user requests to the database each day")
+    - cron: '17 9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -12,8 +13,9 @@ permissions:
 jobs:
   ping-labs-sandbox:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Healthcheck somente leitura na REST API do LABS_SANDBOX
+      - name: Consulta somente leitura no banco do LABS_SANDBOX
         env:
           SUPABASE_URL: ${{ secrets.LABS_SANDBOX_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.LABS_SANDBOX_ANON_KEY }}
@@ -23,12 +25,18 @@ jobs:
             echo "::error::Secret LABS_SANDBOX_ANON_KEY não configurado nas GitHub Secrets."
             exit 1
           fi
-          # GET /rest/v1/ lê apenas metadados OpenAPI — não cria registros nem altera tabelas
-          HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" \
-            -X GET "${TARGET_URL%/}/rest/v1/" \
-            -H "apikey: ${SUPABASE_ANON_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
-          echo "LABS_SANDBOX REST healthcheck status: ${HTTP_CODE}"
-          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
-            exit 1
-          fi
+          # Não usar a raiz /rest/v1/: desde 2026 ela só aceita chave secreta (401 com a chave anon).
+          # A função keepalive() executa um SELECT now() no banco e não acessa tabelas.
+          for i in 1 2 3 4 5; do
+            HTTP_CODE=$(curl -sS --max-time 30 --retry 3 --retry-delay 10 \
+              -o resposta.json -w "%{http_code}" \
+              "${TARGET_URL%/}/rest/v1/rpc/keepalive" \
+              -H "apikey: ${SUPABASE_ANON_KEY}" \
+              -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+            echo "Consulta ${i}/5 | Status: ${HTTP_CODE} | Resposta: $(head -c 400 resposta.json)"
+            if [ "$HTTP_CODE" != "200" ]; then
+              echo "::error::Keep-alive falhou (HTTP ${HTTP_CODE}). Veja a resposta acima."
+              exit 1
+            fi
+            sleep 2
+          done
