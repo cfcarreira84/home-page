@@ -75,7 +75,7 @@ export const translations = {
             baseTitle: "A Base por trás do Lab",
             baseDesc: "No laboratório, cada experimento nasce de uma tese sólida: como transformar modelos teóricos em ferramentas de valor real? Nossa fundamentação acadêmica sustenta a arquitetura técnica para converter conceitos complexos em produtos de mercado.",
             formations: [
-                { id: 1, title: "MBA: AI, Data Science e Big Data", local: "PUCRS", period: "2023 - 2024", text: "Especialização corporativa com foco em modelagem de dados avançada, algoritmos preditivos de Machine Learning e arquitetura escalável de Big Data." },
+                { id: 1, title: "MBA: AI, Data Science e Big Data", local: "PUCRS", period: "2020 - 2021", text: "Especialização corporativa com foco em modelagem de dados avançada, algoritmos preditivos de Machine Learning e arquitetura escalável de Big Data." },
                 { id: 2, title: "MBA: Transformação Digital", local: "PUCRS", period: "2021 - 2022", text: "Visão estratégica focada em inovação disruptiva, adoção de metodologias ágeis e digitalização profunda de processos operacionais e modelos de negócio." },
                 { id: 3, title: "Gerenciamento de Projetos (PMBoK)", local: "SENAC SP", period: "2018 - 2019", text: "Aprofundamento nas práticas e processos do guia PMBoK para planejamento de alto nível, controle de riscos e execução eficiente de projetos." },
                 { id: 4, title: "Propaganda e Marketing", local: "USJT", period: "2014 - 2015", text: "Desenvolvimento técnico de estratégias de mercado, análise de comportamento do consumidor e estruturação de campanhas comerciais 360º." },
@@ -112,7 +112,7 @@ export const translations = {
             fileReadErrorAlert: "Houve um erro ao ler o arquivo. Tente colar o texto manualmente.",
             pdf: {
                 filename: "Dossie_Executivo_Carlos_Carreira.pdf",
-                roleTitle: "Estrategista de Negócios, Revenue Engineer & Diretor de Operações de Marketing (MarOps / RevOps)",
+                roleTitle: "Estrategista em Marketing Operations (MarOps), RevOps, MarTech & IA Aplicada",
                 locationLine: "Jaguariúna, SP | (11) 9 9478-7501 | cf.carreira@gmail.com | cfcarreira.com.br | linkedin.com/in/cfcarreira",
                 summaryHeading: "RESUMO PROFISSIONAL & FIT ESTRATÉGICO",
                 highlightsHeading: "DESTAQUES E CASES ALINHADOS AO DESAFIO",
@@ -120,12 +120,12 @@ export const translations = {
                 page2Eyebrow: "CARLOS FELIPE CARREIRA · TRAJETÓRIA EXECUTIVA, FORMAÇÃO & STACK TÉCNICO",
                 experienceHeading: "TRAJETÓRIA EXECUTIVA (20+ ANOS)",
                 experienceItems: [
-                    { company: "Attimo", period: "Out/2024 – Presente", role: "Diretor Comercial e de Comunicação / Sales Intelligence & IA Architect", highlight: "Turnaround high-ticket com IA: 3x faturamento em 30 dias, +33% no ticket médio e AI SDR (< 0,1% custo)." },
-                    { company: "Per4media", period: "Set/2020 – 2024/2025", role: "CEO e Fundador / Senior Operations & Data Strategy Director", highlight: "Exit aos sócios; squad Lean (15 = 50), J&J (-300% CAC / +250% engajamento) e BI (Samsung Ads, Boehringer)." },
+                    { company: "Attimo", period: "Out/2025 – Presente", role: "Diretor Comercial e de Comunicação / Sales Intelligence & IA Architect", highlight: "Turnaround high-ticket com IA: 3x faturamento em 30 dias, +33% no ticket médio e AI SDR (< 0,1% custo)." },
+                    { company: "Per4media", period: "Set/2020 – 2024/2025", role: "CEO e Fundador / Senior Operations & Data Strategy Director", highlight: "Exit aos sócios; squad Lean (15 = 50), J&J: -67% CAC (3x eficiência de mídia) / +250% engajamento; BI (Samsung Ads, Boehringer)." },
                     { company: "Audaz", period: "Abr/2021 – Set/2023", role: "Diretor de Operações, Chief of Performance & Head of Data/Media", highlight: "Turnaround de BI, programática e fluxos ágeis com NPS recorde (ZF, MAHLE, Avery Dennison, CPFL, Fleury)." },
                     { company: "Agência SALA", period: "Ago/2020 – Mai/2021", role: "Diretor Executivo", highlight: "Direção executiva, governança operacional e integração entre entrega criativa e performance." },
                     { company: "FACAMP", period: "Ago/2016 – Out/2021", role: "Professor Convidado de Marketing Digital", highlight: "Docência executiva em Web Analytics, Mídia de Performance e Consumer Experience." },
-                    { company: "CTRL.365 & AdsPlay", period: "Out/2012 – Dez/2019", role: "COO e Fundador (CTRL.365) · Fundador (AdsPlay, 2017–2019)", highlight: "Scale-up de 2 para 50 pessoas e R$ 10M/ano (Microsoft, Pfizer, Nvidia, Acer, PepsiCo, Colgate-Palmolive, Coty)." },
+                    { company: "CTRL.365 & AdsPlay", period: "Out/2012 – Dez/2019", role: "COO e Fundador (CTRL.365) · Fundador (AdsPlay, 2017–2019)", highlight: "Scale-up de 2 para 50 pessoas e R$ 10M/ano (Microsoft, Pfizer, Nvidia, Acer, Midea, Colgate-Palmolive, Coty)." },
                     { company: "SWU Music & Arts Festival", period: "Ago/2011 – Out/2012", role: "Head of Social Media", highlight: "Estratégia digital, operação em tempo real e engajamento nacional em grande escala." },
                     { company: "Wunderman", period: "Mai/2011 – Ago/2011", role: "Social Media Manager", highlight: "Planejamento e gestão de canais digitais e relacionamento para contas globais." },
                     { company: "Peralta StrawberryFrog", period: "Abr/2009 – Abr/2011", role: "Creative Digital Planner", highlight: "Planejamento estratégico digital e integração de campanhas multicanal." },
@@ -152,7 +152,7 @@ export const translations = {
                 languagesValue: "Português (Nativo) · Inglês (Fluente / Full Professional Proficiency)."
             },
             chips: [
-                { id: 1, label: "CADEIRA EXECUTIVA", text: "Como sua experiência se aplica a uma posição de Head de Marketing Operations / RevOps?" },
+                { id: 1, label: "MAROPS & REVOPS", text: "Como sua experiência em Marketing Operations (MarOps), RevOps, MarTech e IA Aplicada pode acelerar nossos desafios de negócio?" },
                 { id: 2, label: "MARCAS GLOBAIS", text: "Quais iniciativas você liderou para contas como Microsoft, Pfizer e J&J?" },
                 { id: 3, label: "TURNAROUND DE RECEITA", text: "Como você triplicou o faturamento e elevou o ticket médio na Attimo?" },
                 { id: 4, label: "EFICIÊNCIA LEAN", text: "Como você estruturou a operação de 15 pessoas para entregar como 50?" }
@@ -160,7 +160,7 @@ export const translations = {
         },
         footer: {
             city: "Jaguariúna, SP, Brasil",
-            credits: "PROJETO INSPIRADO NO GOOGLE LABS, CRIADO 100% COM ANTIGRAVITY IDE, GEMINI 3.1 PRO, NANO BANANA, OMNI FLASH E OUTRAS APIS EM 16 HORAS."
+            credits: "PROJETO INSPIRADO NO GOOGLE LABS, CONSTRUÍDO COM ANTIGRAVITY IDE, GEMINI 3.1 PRO, NANO BANANA, OMNI FLASH E OUTRAS APIS — EXECUÇÃO ÁGIL ORIENTADA A MVP EM PRODUÇÃO."
         },
         leanOps: {
             deck: {
@@ -223,14 +223,14 @@ export const translations = {
                     {
                         tag: "05 // O ARQUITETO DE RECEITA NO C-LEVEL",
                         title: "A intersecção rara entre liderança estratégica de GTM e engenharia de software em produção.",
-                        subtitle: "O mercado separa quem desenha o slide de quem programa a ferramenta. O diferencial de um Revenue Engineer é articular a visão de negócios no conselho e codificar o motor que executa a estratégia — entregando 14 micro-releases documentadas em 48 horas com zero débito técnico.",
+                        subtitle: "O mercado separa quem desenha o slide de quem programa a ferramenta. O diferencial de um Revenue Engineer é articular a visão de negócios no conselho e codificar o motor que executa a estratégia — entregando 14 micro-releases documentadas em ciclo ágil de MVP validado em produção com zero débito técnico.",
                         kpis: [
                             { label: "Para CEOs & Boards", val: "Margens Limpas", desc: "Expansão de receita com custos de software zerados e tração ágil" },
                             { label: "Para CROs & CMOs", val: "Alta Conversão", desc: "Linguagem homogênea, prontuários de negociação e autoridade" },
-                            { label: "Para CTOs & Engenharia", val: "14 Releases / 48h", desc: "SemVer, governança, idempotência e código modular sem débitos" }
+                            { label: "Para CTOs & Engenharia", val: "14 Releases · MVP", desc: "SemVer, governança, idempotência e código modular sem débitos" }
                         ],
                         image: "/images/cases/lean-ops/cockpit/cockpit-releases.jpg",
-                        imageCaption: "Changelog integrado no cockpit: 14 versões documentadas em 2 dias"
+                        imageCaption: "Changelog integrado no cockpit: 14 versões documentadas em ciclo ágil de MVP em produção"
                     },
                     {
                         tag: "06 // A PROVA DOS FATOS & PRÓXIMO PASSO",
@@ -368,7 +368,7 @@ export const translations = {
                 { num: "03", title: "Conhecimento em dados", desc: "Corrigir um argumento comercial ou nova especificação é atualizar um JSON estruturado, sem necessidade de recompile ou novo deploy." },
                 { num: "04", title: "Honestidade como código", desc: "A IA é configurada para se recusar a forçar uma proposta caso não existam dados suficientes, emitindo alertas explícitos de checagem." },
                 { num: "05", title: "Pausar em vez de improvisar", desc: "Assistentes de dados pausam a execução e consultam o operador diante de qualquer bloqueio, prevenindo contaminação da base com ruído." },
-                { num: "06", title: "Cadência de entrega", desc: "14 micro-versões documentadas em 2 dias, cada uma registrada no changelog para garantir rastreabilidade completa e zero regressões." }
+                { num: "06", title: "Cadência de entrega", desc: "14 micro-versões documentadas em execução ágil orientada a MVP validado em produção, cada uma registrada no changelog para garantir rastreabilidade completa e zero regressões." }
             ],
             ctaBadge: "PRÓXIMO PASSO EXECUTIVO",
             ctaTitle: "Menos abstração. Mais tração.",
@@ -450,7 +450,7 @@ export const translations = {
             baseTitle: "The Foundation Behind the Lab",
             baseDesc: "In the lab, every experiment stems from a solid thesis: how to convert theoretical models into real business value? Our academic foundation underpins the technical architecture that turns complex concepts into market-ready engines.",
             formations: [
-                { id: 1, title: "MBA: AI, Data Science & Big Data", local: "PUCRS", period: "2023 - 2024", text: "Corporate specialization focused on advanced data modeling, predictive machine learning algorithms, and scalable Big Data architecture." },
+                { id: 1, title: "MBA: AI, Data Science & Big Data", local: "PUCRS", period: "2020 - 2021", text: "Corporate specialization focused on advanced data modeling, predictive machine learning algorithms, and scalable Big Data architecture." },
                 { id: 2, title: "MBA: Digital Transformation", local: "PUCRS", period: "2021 - 2022", text: "Strategic vision centered on disruptive innovation, agile methodologies, and deep operational process and business model digitization." },
                 { id: 3, title: "Project Management (PMBOK)", local: "SENAC SP", period: "2018 - 2019", text: "Deep dive into PMBOK practices for high-level roadmap planning, predictive risk mitigation, and efficient project execution." },
                 { id: 4, title: "Advertising & Marketing", local: "USJT", period: "2014 - 2015", text: "Technical development of go-to-market strategies, consumer behavioral analysis, and full-funnel 360º commercial campaigns." },
@@ -487,7 +487,7 @@ export const translations = {
             fileReadErrorAlert: "There was an error reading the file. Please try pasting the text manually.",
             pdf: {
                 filename: "Executive_Dossier_Carlos_Carreira.pdf",
-                roleTitle: "Business Strategist, Revenue Engineer & Marketing Operations Director (MarOps / RevOps)",
+                roleTitle: "Marketing Operations (MarOps), RevOps, MarTech & Applied AI Strategist",
                 locationLine: "Jaguariúna, SP, Brazil | +55 (11) 9 9478-7501 | cf.carreira@gmail.com | cfcarreira.com.br | linkedin.com/in/cfcarreira",
                 summaryHeading: "EXECUTIVE SUMMARY & STRATEGIC FIT",
                 highlightsHeading: "HIGHLIGHTS & CASES ALIGNED WITH YOUR CHALLENGE",
@@ -495,12 +495,12 @@ export const translations = {
                 page2Eyebrow: "CARLOS FELIPE CARREIRA · EXECUTIVE TRACK RECORD, EDUCATION & TECHNICAL STACK",
                 experienceHeading: "EXECUTIVE TRACK RECORD (20+ YEARS)",
                 experienceItems: [
-                    { company: "Attimo", period: "Oct/2024 – Present", role: "Commercial & Communications Director / Sales Intelligence & AI Architect", highlight: "High-ticket AI turnaround: 3x revenue in 30 days, +33% AOV, and AI SDR (< 0.1% cost of revenue)." },
-                    { company: "Per4media", period: "Sep/2020 – 2024/2025", role: "CEO & Founder / Senior Operations & Data Strategy Director", highlight: "Partner buyout exit; Lean squad (15 delivering like 50), J&J (-300% CAC / +250% engagement), BI for Samsung Ads & Boehringer." },
+                    { company: "Attimo", period: "Oct/2025 – Present", role: "Commercial & Communications Director / Sales Intelligence & AI Architect", highlight: "High-ticket AI turnaround: 3x revenue in 30 days, +33% AOV, and AI SDR (< 0.1% cost of revenue)." },
+                    { company: "Per4media", period: "Sep/2020 – 2024/2025", role: "CEO & Founder / Senior Operations & Data Strategy Director", highlight: "Partner buyout exit; Lean squad (15 delivering like 50), J&J: -67% CAC (3x media efficiency) / +250% engagement; BI for Samsung Ads & Boehringer." },
                     { company: "Audaz", period: "Apr/2021 – Sep/2023", role: "Director of Operations, Chief of Performance & Head of Data/Media", highlight: "BI, programmatic and agile turnaround driving record NPS (ZF, MAHLE, Avery Dennison, CPFL, Fleury)." },
                     { company: "Agência SALA", period: "Aug/2020 – May/2021", role: "Executive Director", highlight: "Executive leadership, operational governance, and integration of creative delivery with performance." },
                     { company: "FACAMP", period: "Aug/2016 – Oct/2021", role: "Guest Professor of Digital Marketing", highlight: "Executive lecturing in Web Analytics, Performance Media, and Consumer Experience." },
-                    { company: "CTRL.365 & AdsPlay", period: "Oct/2012 – Dec/2019", role: "COO & Founder (CTRL.365) · Founder (AdsPlay, 2017–2019)", highlight: "Scale-up from 2 to 50 people and R$ 10M/yr (Microsoft, Pfizer, Nvidia, Acer, PepsiCo, Colgate-Palmolive, Coty)." },
+                    { company: "CTRL.365 & AdsPlay", period: "Oct/2012 – Dec/2019", role: "COO & Founder (CTRL.365) · Founder (AdsPlay, 2017–2019)", highlight: "Scale-up from 2 to 50 people and R$ 10M/yr (Microsoft, Pfizer, Nvidia, Acer, Midea, Colgate-Palmolive, Coty)." },
                     { company: "SWU Music & Arts Festival", period: "Aug/2011 – Oct/2012", role: "Head of Social Media", highlight: "Digital strategy, real-time war room operations, and nationwide audience activation." },
                     { company: "Wunderman", period: "May/2011 – Aug/2011", role: "Social Media Manager", highlight: "Social channel strategy and digital relationship management for global enterprise accounts." },
                     { company: "Peralta StrawberryFrog", period: "Apr/2009 – Apr/2011", role: "Creative Digital Planner", highlight: "Digital strategic planning and multi-channel campaign integration." },
@@ -527,7 +527,7 @@ export const translations = {
                 languagesValue: "Portuguese (Native) · English (Fluent / Full Professional Proficiency)."
             },
             chips: [
-                { id: 1, label: "EXECUTIVE ROLE", text: "How does your experience apply to a Head of Marketing Operations / RevOps position?" },
+                { id: 1, label: "MAROPS & REVOPS", text: "How can your experience in Marketing Operations (MarOps), RevOps, MarTech, and Applied AI accelerate our business challenges?" },
                 { id: 2, label: "GLOBAL BRANDS", text: "Which initiatives did you spearhead for enterprise accounts like Microsoft, Pfizer and J&J?" },
                 { id: 3, label: "REVENUE TURNAROUND", text: "How did you triple top-line revenue and raise average order value at Attimo?" },
                 { id: 4, label: "LEAN EFFICIENCY", text: "How did you structure a 15-person squad to produce the operational output of 50?" }
@@ -535,7 +535,7 @@ export const translations = {
         },
         footer: {
             city: "Jaguariúna, SP, Brazil",
-            credits: "PROJECT INSPIRED BY GOOGLE LABS, BUILT 100% WITH ANTIGRAVITY IDE, GEMINI 3.1 PRO, NANO BANANA, OMNI FLASH AND APIS IN 16 HOURS."
+            credits: "PROJECT INSPIRED BY GOOGLE LABS, BUILT WITH ANTIGRAVITY IDE, GEMINI 3.1 PRO, NANO BANANA, OMNI FLASH AND APIS — AGILE EXECUTION FOCUSED ON PRODUCTION MVP."
         },
         leanOps: {
             deck: {
@@ -598,14 +598,14 @@ export const translations = {
                     {
                         tag: "05 // THE REVENUE ARCHITECT IN THE C-SUITE",
                         title: "The rare intersection between executive GTM strategy and production software engineering.",
-                        subtitle: "Most organizations separate the consultant who crafts the deck from the engineer who builds the software. A Revenue Engineer bridges both: architecting board-level growth strategy while coding the production engine — delivering 14 documented releases in 48 hours with zero technical debt.",
+                        subtitle: "Most organizations separate the consultant who crafts the deck from the engineer who builds the software. A Revenue Engineer bridges both: architecting board-level growth strategy while coding the production engine — delivering 14 documented releases through an agile production-validated MVP cycle with zero technical debt.",
                         kpis: [
                             { label: "For CEOs & Boards", val: "Clean Margins", desc: "Revenue acceleration with zero tool costs and lean ops" },
                             { label: "For CROs & CMOs", val: "High Conversion", desc: "Homogeneous messaging, negotiation dossiers, and authority" },
-                            { label: "For CTOs & Tech", val: "14 Releases / 48h", desc: "SemVer, idempotency, strict schemas, zero technical debt" }
+                            { label: "For CTOs & Tech", val: "14 Releases · MVP", desc: "SemVer, idempotency, strict schemas, zero technical debt" }
                         ],
                         image: "/images/cases/lean-ops/cockpit/cockpit-releases.jpg",
-                        imageCaption: "Integrated release changelog: 14 micro-versions documented in 2 days"
+                        imageCaption: "Integrated release changelog: 14 micro-versions documented in an agile production MVP cycle"
                     },
                     {
                         tag: "06 // THE PROOF OF EXECUTION & NEXT STEP",
@@ -743,7 +743,7 @@ export const translations = {
                 { num: "03", title: "Domain knowledge as data", desc: "Updating a commercial argument or new spec requires editing a structured JSON, with zero recompiles or redeploys." },
                 { num: "04", title: "Honesty as code", desc: "AI is strictly instructed to decline crafting proposals if data is insufficient, emitting explicit validation alerts." },
                 { num: "05", title: "Pause rather than improvise", desc: "Data workers pause execution and prompt the human operator on edge cases, preventing database pollution." },
-                { num: "06", title: "Fast release cadence", desc: "14 documented micro-versions in 2 days, each recorded in the changelog to ensure full traceability and zero regressions." }
+                { num: "06", title: "Fast release cadence", desc: "14 documented micro-versions delivered via agile execution focused on a production-validated MVP, each recorded in the changelog to ensure full traceability and zero regressions." }
             ],
             ctaBadge: "EXECUTIVE NEXT STEP",
             ctaTitle: "Less abstraction. More traction.",
@@ -825,7 +825,7 @@ export const translations = {
             baseTitle: "实验室背后的学术底蕴",
             baseDesc: "在实验室中，每一个实验都源自扎实的论题：如何将前沿理论转化为实际商业价值？我们深厚的学术底蕴为技术架构提供坚实支撑，将前沿模型转化为落地生产力。",
             formations: [
-                { id: 1, title: "MBA: 人工智能、数据科学与大数据", local: "PUCRS (巴西南大河州天主教大学)", period: "2023 - 2024", text: "聚焦前沿数据建模、机器学习预测算法与高并发可扩展大数据架构的企业级硕士研修。" },
+                { id: 1, title: "MBA: 人工智能、数据科学与大数据", local: "PUCRS (巴西南大河州天主教大学)", period: "2020 - 2021", text: "聚焦前沿数据建模、机器学习预测算法与高并发可扩展大数据架构的企业级硕士研修。" },
                 { id: 2, title: "MBA: 数字化转型与商业未来", local: "PUCRS (巴西南大河州天主教大学)", period: "2021 - 2022", text: "专注于颠覆性技术创新、敏捷交付方法论以及企业核心业务与流程深度数字化的全局战略思维。" },
                 { id: 3, title: "项目管理专业认证 (PMBOK体系)", local: "SENAC 圣保罗", period: "2018 - 2019", text: "深度研习PMBOK高阶项目管理标准、全生命周期里程碑规划、前瞻性风险管控与高效交付。" },
                 { id: 4, title: "广告与市场营销学士后", local: "圣犹达大学 (USJT)", period: "2014 - 2015", text: "GTM全案市场策略构建、消费者决策心理剖析与全渠道360度整合商业营销战役操盘。" },
@@ -862,7 +862,7 @@ export const translations = {
             fileReadErrorAlert: "读取文件时发生错误，请尝试手动粘贴文本。",
             pdf: {
                 filename: "高管履历诊断报告_Carlos_Carreira.pdf",
-                roleTitle: "商业战略顾问、营收工程师与营销运营总监 (MarOps / RevOps)",
+                roleTitle: "营销运营 (MarOps)、收益运营 (RevOps)、MarTech 与应用 AI 战略专家",
                 locationLine: "巴西圣保罗州雅瓜里乌纳 | +55 (11) 9 9478-7501 | cf.carreira@gmail.com | cfcarreira.com.br | linkedin.com/in/cfcarreira",
                 summaryHeading: "专业背景与战略契合度摘要",
                 highlightsHeading: "与挑战高度契合的亮点与案例",
@@ -870,12 +870,12 @@ export const translations = {
                 page2Eyebrow: "CARLOS FELIPE CARREIRA · 20余年高管履历、学术背景与技术栈",
                 experienceHeading: "高管职业履历（20余年）",
                 experienceItems: [
-                    { company: "Attimo", period: "2024年10月 – 至今", role: "商务与传播总监 / 销售智能与AI架构师", highlight: "高客单价AI转型：30天内营收3倍增长、客单价+33%、AI SDR成本低于营收的0.1%。" },
-                    { company: "Per4media", period: "2020年9月 – 2024/2025年", role: "CEO兼创始人 / 高级运营与数据战略总监", highlight: "股权退出；15人精益团队实现50人产能，强生获客成本降300%/互动升250%，三星广告与勃林格BI。" },
+                    { company: "Attimo", period: "2025年10月 – 至今", role: "商务与传播总监 / 销售智能与AI架构师", highlight: "高客单价AI转型：30天内营收3倍增长、客单价+33%、AI SDR成本低于营收的0.1%。" },
+                    { company: "Per4media", period: "2020年9月 – 2024/2025年", role: "CEO兼创始人 / 高级运营与数据战略总监", highlight: "股权退出；15人精益团队实现50人产能，强生获客成本降67%（3倍媒体效率）/互动升250%，三星广告与勃林格BI。" },
                     { company: "Audaz", period: "2021年4月 – 2023年9月", role: "运营总监、首席绩效官与数据媒体负责人", highlight: "BI、程序化广告与敏捷流程转型，NPS创历史新高（采埃孚、马勒、艾利丹尼森、CPFL、Fleury）。" },
                     { company: "Agência SALA", period: "2020年8月 – 2021年5月", role: "执行董事", highlight: "统筹公司运营治理，打通创意交付与数字绩效增长闭环。" },
                     { company: "FACAMP", period: "2016年8月 – 2021年10月", role: "数字营销客座教授", highlight: "讲授Web Analytics、绩效媒体与消费者体验战略课程。" },
-                    { company: "CTRL.365 & AdsPlay", period: "2012年10月 – 2019年12月", role: "COO兼创始人 (CTRL.365) · AdsPlay创始人 (2017–2019)", highlight: "团队从2人扩展至50人、年营收1000万雷亚尔（微软、辉瑞、英伟达、宏碁、百事、高露洁、科蒂）。" },
+                    { company: "CTRL.365 & AdsPlay", period: "2012年10月 – 2019年12月", role: "COO兼创始人 (CTRL.365) · AdsPlay创始人 (2017–2019)", highlight: "团队从2人扩展至50人、年营收1000万雷亚尔（微软、辉瑞、英伟达、宏碁、美的、高露洁、科蒂）。" },
                     { company: "SWU 音乐艺术节", period: "2011年8月 – 2012年10月", role: "社交媒体负责人", highlight: "主导大型音乐节实时数字运营、社媒矩阵与全国级互动传播。" },
                     { company: "Wunderman (伟门)", period: "2011年5月 – 2011年8月", role: "社交媒体经理", highlight: "负责跨国企业客户的社交媒体运营规划与用户关系管理。" },
                     { company: "Peralta StrawberryFrog", period: "2009年4月 – 2011年4月", role: "创意数字策划师", highlight: "数字战略策划与全渠道整合营销战役执行。" },
@@ -902,7 +902,7 @@ export const translations = {
                 languagesValue: "葡萄牙语（母语）· 英语（流利 / 专业工作语言）。"
             },
             chips: [
-                { id: 1, label: "高管职位", text: "您的复合型背景如何胜任营销运营负责人 / RevOps 决策岗？" },
+                { id: 1, label: "MAROPS 与 REVOPS", text: "您在营销运营 (MarOps)、收益运营 (RevOps)、MarTech 与应用 AI 领域的经验如何加速解决我们的业务挑战？" },
                 { id: 2, label: "全球品牌", text: "您曾为微软、辉瑞和强生等全球500强企业主导过哪些重大项目？" },
                 { id: 3, label: "业绩逆转", text: "您在Attimo期间是如何实现营收三倍增长并大幅提升客单价的？" },
                 { id: 4, label: "精益提效", text: "您是如何搭建15人精益团队实现50人团队交付产出的？" }
@@ -910,7 +910,7 @@ export const translations = {
         },
         footer: {
             city: "巴西·雅瓜里乌纳 (Jaguariúna, SP)",
-            credits: "灵感源自GOOGLE LABS，16小时内使用ANTIGRAVITY IDE、GEMINI 3.1 PRO、NANO BANANA及OMNI FLASH等API全栈构建。"
+            credits: "灵感源自GOOGLE LABS，采用ANTIGRAVITY IDE、GEMINI 3.1 PRO、NANO BANANA及OMNI FLASH等API全栈构建——聚焦生产环境MVP的敏捷交付。"
         },
         leanOps: {
             deck: {
@@ -973,14 +973,14 @@ export const translations = {
                     {
                         tag: "05 // C-LEVEL视角下的营收架构师价值",
                         title: "商业战略视角与软件工程实战能力的罕见交汇：推动业务跨越式增长。",
-                        subtitle: "传统分工将画PPT的战略顾问与敲代码的程序员割裂开来。营收架构师（Revenue Engineer）的核心价值在于：既能在董事会层面推演增长模型，又能亲手编写在生产环境运行的代码引擎——48小时内高频交付14个规范版本且零技术债务。",
+                        subtitle: "传统分工将画PPT的战略顾问与敲代码的程序员割裂开来。营收架构师（Revenue Engineer）的核心价值在于：既能在董事会层面推演增长模型，又能亲手编写在生产环境运行的代码引擎——通过面向生产验证MVP的敏捷周期交付14个规范版本且零技术债务。",
                         kpis: [
                             { label: "面向CEO与董事会", val: "纯净净利润", desc: "软件零边际成本，以极速敏捷步伐驱动核心业务增长" },
                             { label: "面向CRO与CMO", val: "高转化确定性", desc: "统一沟通语言、临床级谈判智库与不可撼动的专业声誉" },
-                            { label: "面向CTO与研发线", val: "48小时交付14版", desc: "语义化版本、幂等性设计、严格Schema约束与模块化整洁架构" }
+                            { label: "面向CTO与研发线", val: "14个敏捷MVP版本", desc: "语义化版本、幂等性设计、严格Schema约束与模块化整洁架构" }
                         ],
                         image: "/images/cases/lean-ops/cockpit/cockpit-releases.jpg",
-                        imageCaption: "驾驶舱内置发布日志：2天内敏捷演进并完备记录14个微版本"
+                        imageCaption: "驾驶舱内置发布日志：在生产环境MVP敏捷周期内演进并完备记录14个微版本"
                     },
                     {
                         tag: "06 // 事实胜于雄辩与下一步对话",
@@ -1118,7 +1118,7 @@ export const translations = {
                 { num: "03", title: "业务知识数据化", desc: "更新商业话术或新增产品规格只需编辑结构化JSON，无须重新编译或重新发版部署。" },
                 { num: "04", title: "将诚实写入代码", desc: "大模型被严格限制：信息不足时拒绝推销，并主动抛出显式的核验警告标签。" },
                 { num: "05", title: "遇疑挂起而非胡编", desc: "数据清洗遇到边缘歧义时立即暂停并通知人工裁决，杜绝垃圾数据污染生产底表。" },
-                { num: "06", title: "极速交付节奏", desc: "2天内完成14个微版本演进，每一次迭代均记录至Changelog，确保全链路可溯源零回退。" }
+                { num: "06", title: "极速交付节奏", desc: "通过面向生产验证MVP的敏捷执行完成14个微版本演进，每一次迭代均记录至Changelog，确保全链路可溯源零回退。" }
             ],
             ctaBadge: "下一步行动",
             ctaTitle: "减少空谈，专注实效。",

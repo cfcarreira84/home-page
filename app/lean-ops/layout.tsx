@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description:
       "Do SaaS caro a um motor comercial próprio com IA para captação e forecast a custo mensal R$ 0.",
     url: getSiteUrl("/lean-ops"),
-    siteName: "Carlos Felipe Carreira Portfolio",
+    siteName: "C.F. Carreira // MarOps, RevOps & IA Aplicada",
     locale: "pt_BR",
     type: "article",
     images: [
