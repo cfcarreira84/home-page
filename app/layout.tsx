@@ -35,6 +35,11 @@ export const metadata: Metadata = {
     "Turnaround Comercial",
     "Google Gemini",
     "Next.js",
+    "Marketing Operations",
+    "MarOps",
+    "CRM",
+    "Automação de Marketing",
+    "Account-Based Marketing (ABM)",
   ],
   authors: [{ name: "Carlos Felipe Carreira", url: SITE_URL }],
   creator: "Carlos Felipe Carreira",
@@ -46,7 +51,7 @@ export const metadata: Metadata = {
     description:
       "Orquestração de IA e dados para escala comercial. Portfólio interativo com terminal de IA integrado.",
     url: getSiteUrl("/"),
-    siteName: "Carlos Felipe Carreira Portfolio",
+    siteName: "C.F. Carreira // MarOps, RevOps & IA Aplicada",
     locale: "pt_BR",
     type: "website",
     images: [
@@ -102,7 +107,8 @@ export default function RootLayout({
               "@type": "Person",
               name: "Carlos Felipe Carreira",
               url: SITE_URL,
-              jobTitle: "Arquiteto Lean Ops & Revenue Engineer",
+              jobTitle:
+                "Head & Gerente Sênior de Marketing Operations (MarOps), RevOps & MarTech | IA Aplicada",
               alumniOf: {
                 "@type": "EducationalOrganization",
                 name: "PUCRS - Pontifícia Universidade Católica do Rio Grande do Sul",
@@ -115,6 +121,11 @@ export default function RootLayout({
                 "High-Ticket Sales",
                 "Google Gemini",
                 "Next.js",
+                "Marketing Operations",
+                "MarOps",
+                "CRM",
+                "Automação de Marketing",
+                "Account-Based Marketing (ABM)",
               ],
               sameAs: ["https://www.linkedin.com/in/cfcarreira"],
             }),
