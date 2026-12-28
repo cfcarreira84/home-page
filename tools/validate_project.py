@@ -98,8 +98,9 @@ def check_assets() -> list[str]:
     for src in list(APP.rglob("*.ts")) + list(APP.rglob("*.tsx")):
         text = src.read_text(encoding="utf-8")
         for m in ref_re.findall(text):
-            referenced.add(m)
-            target = PUBLIC / m.lstrip("/")
+            clean = re.split(r"[?#]", m, maxsplit=1)[0]
+            referenced.add(clean)
+            target = PUBLIC / clean.lstrip("/")
             if not target.exists():
                 errors.append(f"Asset ausente em public/: {m} (referenciado em {src.relative_to(ROOT)})")
 

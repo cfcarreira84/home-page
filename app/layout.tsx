@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-home.jpg",
+        url: "/images/og-home.jpg?v=2",
         width: 1200,
         height: 630,
         alt: "Carlos Felipe Carreira - AI Profiler",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Carlos Felipe Carreira | AI Profiler & Lean Ops Portfolio",
     description: "Orquestração de IA e dados para escala comercial.",
-    images: ["/images/og-home.jpg"],
+    images: ["/images/og-home.jpg?v=2"],
   },
   robots: {
     index: true,

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "article",
     images: [
       {
-        url: "/images/og-lean-ops.jpg",
+        url: "/images/og-lean-ops.jpg?v=2",
         width: 1200,
         height: 630,
         alt: "Lean Ops Case Study - Cockpit Comercial com IA",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Lean Ops: Cockpit Comercial com IA a Custo Zero | Carlos Felipe Carreira",
     description:
       "Do SaaS caro a um motor comercial próprio com IA para captação e forecast a custo mensal R$ 0.",
-    images: ["/images/og-lean-ops.jpg"],
+    images: ["/images/og-lean-ops.jpg?v=2"],
   },
 };
 
